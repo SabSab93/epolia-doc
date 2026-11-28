@@ -53,9 +53,33 @@ const config: Config = {
       items: [
         {
           type: 'docSidebar',
-          sidebarId: 'docsSidebar',
+          sidebarId: 'dossier',
           position: 'left',
-          label: 'Documentation',
+          label: 'Dossier',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'conception',
+          position: 'left',
+          label: 'Conception',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'architecture',
+          position: 'left',
+          label: 'Architecture',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'gestionProjet',
+          position: 'left',
+          label: 'Gestion de projet',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'livraison',
+          position: 'left',
+          label: 'Livraison',
         },
         {
           href: 'https://github.com/SabSab93/epolia-doc',
@@ -71,7 +95,7 @@ const config: Config = {
           title: 'Documentation',
           items: [
             {
-              label: 'Getting Started',
+              label: 'Dossier technique',
               to: '/docs/getting-started',
             },
             {

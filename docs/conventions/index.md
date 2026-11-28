@@ -1,10 +1,11 @@
 ---
-title: Conventions
-sidebar_position: 8
+title: Conventions de contribution
 ---
 
-# Conventions
+# Conventions de contribution
 
-Point d’entrée pour les conventions de développement et de documentation.
+Relier la branche et la pull request à l’issue. Indiquer dans la PR le résultat attendu et les vérifications réalisées. Respecter la convention de branche du dépôt et résoudre les conversations de revue avant fusion. [Modèle de PR Back](https://github.com/SabSab93/epolia-back/blob/main/.github/PULL_REQUEST_TEMPLATE.md)
 
-Cette section sera complétée progressivement au fil des développements.
+Les conventions de classement, de nommage et de tests sont détaillées dans les guides de chaque dépôt. [Organisation Frontend](../frontend/organisation.md) · [Organisation Backend](../backend/organisation.md)
+
+Pour documenter une décision, indiquer son contexte, sa date et les sources qui permettent de la retrouver. Une nouvelle annexe doit apparaître dans la rubrique à laquelle elle sert et s’accompagner de sa source. [Dossier des sources](../architecture/sources.md)

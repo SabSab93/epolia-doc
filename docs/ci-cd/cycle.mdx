@@ -1,0 +1,50 @@
+---
+title: Cycle de livraison
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Cycle de livraison
+
+Le jalon 2 a représenté la livraison en trois schémas. Ils font apparaître les points de contrôle, les boucles de correction et le passage d’un changement relu à une version testée puis déployée. Les images affichées sont celles de juin 2026. [Tableau Miro](https://miro.com/app/board/uXjVGnEls5k=/)
+
+<Tabs>
+<TabItem value="github" label="Développement GitHub">
+
+Le schéma présente l’enchaînement entre issue, branche, pull request, contrôle et revue. Il visait à l’origine une branche `develop`. Le cycle actuel ouvre les pull requests vers `main`.
+
+![Schéma 1 du jalon 2, cycle de développement GitHub et boucles de correction après revue ou contrôle](/img/schemas/cycle-github-jalon-2.jpg)
+
+[Image en pleine taille](/img/schemas/cycle-github-jalon-2.jpg) · [Annexe originale](https://drive.google.com/file/d/1Th80dgMMqLQmHTfvjwS-sWYyTRNKe7TF/view)
+
+</TabItem>
+<TabItem value="release" label="Release et préproduction">
+
+Le schéma rassemble les changements compatibles, les associe à une version et prévoit des essais avant la mise en production. La première recette opérationnelle s’appuie sur l’environnement DEV.
+
+![Schéma 2 du jalon 2, préparation d’une release et validation en préproduction](/img/schemas/preproduction-jalon-2.jpg)
+
+[Image en pleine taille](/img/schemas/preproduction-jalon-2.jpg) · [Annexe originale](https://drive.google.com/file/d/1r8981v3Q6j0srPEQ3f6aCSoB3E7a_7Bx/view)
+
+</TabItem>
+<TabItem value="production" label="Production et monitoring">
+
+Le plan initial prévoyait Expo EAS pour les builds mobiles et une chaîne de vérifications après mise en production. Le projet utilise désormais Capacitor. Les canaux de distribution native, la surveillance et le retour à la version précédente font partie du cadrage de livraison à finaliser.
+
+![Schéma 3 du jalon 2, publication mobile et web, déploiement backend et vérifications après livraison](/img/schemas/production-jalon-2.jpg)
+
+[Image en pleine taille](/img/schemas/production-jalon-2.jpg) · [Annexe originale](https://drive.google.com/file/d/1l0HXoLAHkDVrv9XhSf666aWiE-TtgI97/view)
+
+</TabItem>
+</Tabs>
+
+## Contrôles mis en place
+
+| Dépôt | Contrôles |
+| --- | --- |
+| [Front](https://github.com/SabSab93/epolia-front/blob/main/.github/workflows/ci.yml) | Installation des dépendances, typage, lint, Vitest, build de l’application et de Storybook |
+| [Back](https://github.com/SabSab93/epolia-back/blob/main/.github/workflows/ci.yml) | Installation, audit des dépendances de production, génération Prisma, lint, Jest, build et test d’intégration PostgreSQL |
+| Doc | Vérification TypeScript et build Docusaurus en local |
+
+L’intégration continue vérifie le changement avant fusion. La livraison choisit ensuite une version, un environnement et des critères de validation. [Environnements](./index.md) · [Tests et recette](./tests.md)

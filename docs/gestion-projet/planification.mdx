@@ -1,0 +1,49 @@
+---
+title: Planification et dépendances
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Planification et dépendances
+
+## Planning et diagramme de Gantt
+
+Le jalon 1 utilise le Gantt pour rendre visibles les périodes de travail et les grandes échéances. Le jalon 2 le reprend pour coordonner les livrables, les ressources et la préparation de la préproduction. Les dates des versions d’origine documentent la planification de ces jalons. [Gantt du jalon 1](https://docs.google.com/spreadsheets/d/1cCfuxNQo1vTrOuSLycZz01Du_4wWIXWa/edit) · [Gantt du jalon 2](https://docs.google.com/spreadsheets/d/1z6zj48Gl9_XhqPxdHa2VfsqsuVtkBw8W/edit)
+
+## Analyse des dépendances
+
+Le PERT du jalon 2 isole les dépendances qui peuvent décaler plusieurs livrables. Le positionnement fournit des éléments à la direction artistique. La conception UX s’appuie sur l’identité et les parcours. Le développement dépend à son tour des maquettes, des spécifications et des user stories prioritaires. Les tickets suivent les blocages au quotidien.
+
+![PERT original du jalon 2, avec les chemins critiques depuis le cadrage jusqu’à la préproduction](/img/schemas/pert-jalon-2.jpg)
+
+*PERT du jalon 2, juin 2026.* [Image en pleine taille](/img/schemas/pert-jalon-2.jpg) · [Dossier du jalon 2](https://drive.google.com/drive/folders/1bY9CgOpaOvwgkpf4Rt6kyNwi3JvM-jpr)
+
+## Roadmap et préparation des étapes suivantes
+
+Le rapport du jalon 2 prolonge le travail de cadrage et de prototypage du premier jalon. Il étudie ensuite la préproduction, un pilote à Grenoble, une expansion progressive et des pistes de diversification. Ces visuels présentent les scénarios envisagés en juin 2026. Les tickets constituent le suivi des engagements de travail. [Roadmap technique originale](https://docs.google.com/spreadsheets/d/1KCH4w-wQMkqY_4poACs0csX-_pCi68ey/edit)
+
+<Tabs>
+<TabItem value="preproduction" label="Préproduction">
+
+![Roadmap du jalon 2, préproduction et alpha interne](/img/schemas/roadmap-jalon-2-preproduction.png)
+
+</TabItem>
+<TabItem value="grenoble" label="Pilote grenoblois">
+
+![Roadmap du jalon 2, lancement pilote à Grenoble](/img/schemas/roadmap-jalon-2-grenoble.jpg)
+
+</TabItem>
+<TabItem value="expansion" label="Expansion">
+
+![Roadmap du jalon 2, industrialisation et expansion nationale](/img/schemas/roadmap-jalon-2-expansion.png)
+
+</TabItem>
+<TabItem value="diversification" label="Diversification">
+
+![Roadmap du jalon 2, montée en charge et diversification](/img/schemas/roadmap-jalon-2-diversification.jpg)
+
+</TabItem>
+</Tabs>
+
+L’équipe se sert des dépendances pour anticiper les retards entre métiers. La recette progressive traite un autre risque, celui de découvrir trop tard un écart entre la version construite et les usages attendus. [Tests, bêta fermée et recette](../ci-cd/tests.md)
