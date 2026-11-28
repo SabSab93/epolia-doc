@@ -1,16 +1,38 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
-  docsSidebar: [
-    'getting-started/index',
+  dossier: ['getting-started/index', 'architecture/sources'],
+  conception: [
+    'conception/index',
+    'conception/cas-usage',
+    'conception/user-flows',
+    'conception/diagrammes-de-sequence',
+  ],
+  architecture: [
     'architecture/index',
-    'backend/index',
-    'frontend/index',
+    'architecture/stack',
     'database/index',
+    {
+      type: 'category',
+      label: 'Frontend',
+      link: {type: 'doc', id: 'frontend/index'},
+      items: ['frontend/installation', 'frontend/organisation'],
+    },
+    {
+      type: 'category',
+      label: 'Backend',
+      link: {type: 'doc', id: 'backend/index'},
+      items: ['backend/installation', 'backend/organisation'],
+    },
     'api/index',
-    'ci-cd/index',
+  ],
+  gestionProjet: [
+    'gestion-projet/index',
+    'gestion-projet/planification',
+    'gestion-projet/suivi',
     'conventions/index',
   ],
+  livraison: ['ci-cd/index', 'ci-cd/cycle', 'ci-cd/tests'],
 };
 
 export default sidebars;

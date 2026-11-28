@@ -1,0 +1,33 @@
+---
+title: Diagrammes de séquence
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Diagrammes de séquence
+
+Après les cas d’usage, les diagrammes de séquence du jalon 1 ont servi à préciser l’ordre des échanges entre l’interface, le serveur, la base et les services externes envisagés. Les technologies nommées dans ces originaux reflètent les hypothèses du printemps 2026. [Architecture technique actuelle](../architecture/index.md)
+
+<Tabs>
+<TabItem value="inscription" label="Inscription et connexion">
+
+Le premier diagramme pose les échanges nécessaires pour créer un compte, vérifier les coordonnées et ouvrir une session.
+
+![Séquence d’inscription et de connexion du jalon 1](/img/schemas/sequence-inscription-jalon-1.png)
+
+[Image en pleine taille](/img/schemas/sequence-inscription-jalon-1.png) · [Annexe originale](https://drive.google.com/file/d/1vWZHLhTCm6O6TzHTbqJSlXrrbAPkUfZS/view)
+
+</TabItem>
+<TabItem value="particulier" label="Parcours particulier">
+
+Le deuxième diagramme relie la découverte d’un profil aux échanges et à la clôture d’une mission telle qu’envisagée à ce jalon.
+
+![Séquence du parcours particulier du jalon 1](/img/schemas/sequence-particulier-jalon-1.png)
+
+[Image en pleine taille](/img/schemas/sequence-particulier-jalon-1.png) · [Annexe originale](https://drive.google.com/file/d/1WWqgu48OMOSh_6lFbnahZP80vvv8SIW4/view)
+
+</TabItem>
+</Tabs>
+
+Le dossier des [annexes de conception](../architecture/sources.md#conception-et-modélisation) référence le troisième diagramme du rapport. Le [modèle de données](../database/index.md) poursuit la conception en formalisant les relations entre les entités.
