@@ -25,7 +25,7 @@ Le backend regroupe ses routes et ses règles par domaine dans `src/modules/`. L
 2. Garder la validation métier et les types dans le module. Extraire une fonction quand une règle est réutilisée ou mérite d’être lue séparément. Les nouvelles requêtes applicatives passent par les API Prisma et réutilisent les types générés.
 3. Mettre à jour `openapi.ts` du domaine si le contrat HTTP évolue. Ajouter les tests du domaine sous `tests/`. Utiliser `tests/integration/` si la vérification dépend réellement de PostgreSQL.
 
-Les imports internes utilisent les alias `@/` pour `src/` et `@root/` pour la racine du dépôt, y compris dans les tests. Garder leur configuration cohérente entre TypeScript, Jest et les scripts. [Conventions d’import Back](https://github.com/SabSab93/epolia-back#imports-internes)
+Les imports internes utilisent les alias `@/` pour `src/` et `@root/` pour la racine du dépôt, y compris dans les tests. Garder leur configuration cohérente entre TypeScript, Jest et les scripts. [Alias TypeScript du Back](https://github.com/SabSab93/epolia-back/blob/main/tsconfig.json)
 
 ## Suivre une route de bout en bout
 

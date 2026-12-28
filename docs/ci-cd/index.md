@@ -33,3 +33,16 @@ La recette utilise des données fictives et des accès indépendants. Pour la pr
 Chaque environnement fournit au build web l’origine de l’API. Le backend reçoit ses paramètres de base de données, d’origines autorisées et de services externes. Les secrets sont fournis hors Git. [Configuration Front](https://github.com/SabSab93/epolia-front/blob/main/.env.example) · [Configuration Back](https://github.com/SabSab93/epolia-back/blob/main/.env.example)
 
 Chaque application possède son propre cycle de tags. Les workflows de livraison distinguent le plan, son application et la confirmation de production. Le premier DEV reposait sur une publication manuelle du frontend, le redéploiement de `main` par Render et l’application manuelle des migrations. La configuration active des deux services DEV reste à confirmer. [Back #66](https://github.com/SabSab93/epolia-back/issues/66) · [Doc #4](https://github.com/SabSab93/epolia-doc/issues/4)
+
+
+## Créer un tag et suivre une livraison
+
+Chaque dépôt se livre séparément. Identifier le commit testé avec `git status` et `git log -1 --oneline`. Vérifier la version de l’application et choisir la cible dans le [tableau des commandes par dépôt](https://github.com/SabSab93/epolia/blob/main/DEPLOIEMENTS.md). Pour créer un tag local, utiliser `git tag NOM_DU_TAG` sur ce commit. Après accord, `git push origin NOM_DU_TAG` publie uniquement ce tag et déclenche le workflow. Remplacer `NOM_DU_TAG` par le nom choisi dans les deux commandes.
+
+| Application | Préparation et contrôle | Retour arrière |
+| --- | --- | --- |
+| [Back](./livrer-back.md) | Vérifier les migrations et l’API partagée. GitHub peut publier une image. La livraison Render par tag est simulée. | [Exercice sur données fictives](./livrer-back.md#répéter-un-retour-arrière-ciblé) |
+| [Front](./livrer-front.md) | Vérifier les builds, la version et les origines. Seul le tag PP publie le site sur Vercel. | [Vérifier le plan et la cible](./livrer-front.md#revenir-à-la-version-précédente) |
+| [Admin](../architecture/admin.md) | La [livraison Admin](https://github.com/SabSab93/epolia/blob/main/DEPLOIEMENTS.md#livrer-une-version-admin) publie le serveur et le tableau de bord ensemble. La PROD attend une confirmation. | [Préparer le retour en DEV ou PROD](https://github.com/SabSab93/epolia/blob/main/DEPLOIEMENTS.md#préparer-le-rollback) |
+
+Dans GitHub Actions, consulter le résultat de **Deployment** pour le tag exact. Une bascule réelle et une publication nécessitent chacune un accord explicite. Pour un exercice, utiliser les simulations décrites dans les guides.

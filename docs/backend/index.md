@@ -12,3 +12,6 @@ Le frontend appelle l’API pour les opérations métier. Le serveur valide la s
 
 - [Installer et démarrer](./installation.md)
 - [Comprendre les dossiers et les conventions](./organisation.md)
+- [Contrôler et livrer une version du Back](../ci-cd/livrer-back.md)
+- [Consulter les parcours API](../api/index.md)
+- [Créer un tag dans le bon dépôt](../ci-cd/index.md#créer-un-tag-et-suivre-une-livraison)

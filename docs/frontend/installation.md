@@ -23,10 +23,21 @@ Utiliser **Node.js 22 à partir de 22.22.2** pour travailler sur le frontend et 
    cp -n .env.example .env
    ```
 
-3. Pour utiliser l’API locale, garder `VITE_API_URL=http://localhost:3000` et suivre [l’installation du backend](../backend/installation.md). L’API doit autoriser l’adresse affichée par Vite dans son réglage `CORS_ORIGIN`.
-4. Lancer `npm run dev`, puis ouvrir [localhost:5173](http://localhost:5173) ou l’adresse indiquée dans le terminal.
+3. Dans `.env`, commenter la ligne qui pointe vers Render et retirer le `#` devant celle de l’API locale. Garder une seule ligne `VITE_API_URL` active.
 
-Au quotidien, relancer `npm run dev` dans le dépôt Front. Si Vite choisit un autre port, reporter l’origine exacte dans `CORS_ORIGIN` et redémarrer l’API. Les paramètres `VITE_*` sont accessibles dans le navigateur. Réserver les secrets au backend. [Exemple de configuration Front](https://github.com/SabSab93/epolia-front/blob/main/.env.example)
+   ```dotenv
+   VITE_API_URL=http://localhost:3000
+   ```
+
+4. [Démarrer le Back](../backend/installation.md) sur le port 3000 puis lancer le Front dans un deuxième terminal.
+
+   ```bash
+   npm run dev
+   ```
+
+Ouvrir [localhost:5173](http://localhost:5173) ou l’adresse affichée par Vite. Si le port de Vite change, reporter son origine dans `CORS_ORIGIN` et redémarrer l’API.
+
+**Données partagées.** Le [fichier d’exemple](https://github.com/SabSab93/epolia-front/blob/main/.env.example) sélectionne par défaut l’API DEV sur Render. Avec ce réglage, Vite relaie les appels `/api/` vers la DEV même sur localhost. Toute modification est partagée. Redémarrer Vite et se reconnecter après un changement de cible. Les variables `VITE_*` sont publiques.
 
 ## Build, tests et Storybook
 
@@ -36,12 +47,14 @@ Au quotidien, relancer `npm run dev` dans le dépôt Front. Si Vite choisit un a
 | `npm run lint` | Vérifier les conventions et les règles ESLint |
 | `npm test` | Lancer les tests Vitest |
 | `npm run storybook` | Ouvrir les exemples de composants sur [localhost:6006](http://localhost:6006) |
-| `npm run build` | Vérifier les types et produire le build web dans `dist/` |
+| `VITE_API_URL=http://localhost:3000 npm run build` | Vérifier les types et produire le build web dans `dist/` |
 
-Le build exige une `VITE_API_URL` en HTTPS. La configuration autorise également HTTP pour `localhost` et `127.0.0.1`. [Configuration Vite](https://github.com/SabSab93/epolia-front/blob/main/vite.config.ts)
+Hors CI et Vercel, un build sans cible explicite exige une URL locale. Les [builds DEV et PP](../ci-cd/livrer-front.md) utilisent l’API de test. Vérifier les règles dans la [configuration Vite](https://github.com/SabSab93/epolia-front/blob/main/vite.config.ts).
+
+`npm run build-storybook` compile les exemples statiques. `npm run format` réécrit les fichiers avec Prettier. Avant un commit, Husky lance lint-staged sur les fichiers préparés. Les tests et builds complets restent séparés.
 
 ## Tester sur mobile
 
-Pour afficher la version web sur un téléphone connecté au même réseau privé, lancer `npm run dev:lan`. Le téléphone doit pouvoir atteindre aussi l’API. Si elle tourne sur le Mac, `localhost` sur le téléphone désigne le téléphone lui-même. Une API DEV accessible en HTTPS permet également de tester depuis l’appareil.
+Sur un réseau privé de confiance, `npm run dev:lan` rend le serveur web accessible depuis les autres appareils. L’arrêter après l’essai. Sur le téléphone, `localhost` désigne le téléphone. Pour un essai avec l’API de test en HTTPS, suivre la [procédure de synchronisation DEV](../ci-cd/livrer-front.md#sites-dev-et-pp).
 
-Pour un essai natif, `npm run cap:sync` construit le frontend et synchronise `dist/` avec Capacitor. Le projet Android est déjà présent dans `android/`. Ouvrir Android Studio avec `npm run cap:open:android`. Sur Mac, la première génération du projet iOS demande Xcode, CocoaPods et la commande `npx cap add ios`. Après synchronisation, l’ouvrir avec `npm run cap:open:ios`. [Procédure Capacitor du dépôt](https://github.com/SabSab93/epolia-front#capacitor)
+Pour compiler et synchroniser le projet avec l’API locale, utiliser `VITE_API_URL=http://localhost:3000 npm run cap:sync`. Capacitor reprend le contenu de `dist/`. Le projet Android existe déjà. L’ouvrir avec `npm run cap:open:android`. Pour la première création de la cible iOS, installer Xcode et CocoaPods sur Mac puis exécuter `npx cap add ios`. Après synchronisation, utiliser `npm run cap:open:ios`.
