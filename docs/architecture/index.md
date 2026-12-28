@@ -13,7 +13,7 @@ Le projet est parti d’une maquette web navigable, conçue pour éprouver rapid
 | [epolia](https://github.com/SabSab93/epolia) | Tableau de bord et serveur Admin, comptes internes et bases DEV et PROD distinctes |
 | [epolia-doc](https://github.com/SabSab93/epolia-doc) | Dossier technique et procédures d’équipe dans Docusaurus |
 
-Les pages [Frontend](../frontend/index.md) et [Backend](../backend/index.md) donnent accès aux guides d’installation et de rangement du code.
+Les pages [Frontend](../frontend/index.md), [Backend](../backend/index.md) et [Admin](./admin.md) donnent accès aux guides d’installation et de rangement du code.
 
 ## Architecture logique
 
