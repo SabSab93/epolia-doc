@@ -32,7 +32,7 @@ const sidebars: SidebarsConfig = {
     'gestion-projet/suivi',
     'conventions/index',
   ],
-  livraison: ['ci-cd/index', 'ci-cd/cycle', 'ci-cd/tests'],
+  livraison: ['ci-cd/index', 'ci-cd/cycle', 'ci-cd/tests', 'ci-cd/recette-sprints-5-6'],
 };
 
 export default sidebars;
