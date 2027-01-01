@@ -7,27 +7,32 @@ import TabItem from '@theme/TabItem';
 
 # Diagrammes de séquence
 
-Après les cas d’usage, les diagrammes de séquence du jalon 1 ont servi à préciser l’ordre des échanges entre l’interface, le serveur, la base et les services externes envisagés. Les technologies nommées dans ces originaux reflètent les hypothèses du printemps 2026. [Architecture technique actuelle](../architecture/index.md)
+Ces séquences du printemps 2026 décrivent les échanges envisagés entre les utilisateurs et les services. Les [fonctionnalités actuelles](../fonctionnalites/index.md) permettent de repérer les étapes déjà disponibles.
 
 <Tabs>
 <TabItem value="inscription" label="Inscription et connexion">
 
-Le premier diagramme pose les échanges nécessaires pour créer un compte, vérifier les coordonnées et ouvrir une session.
+Le premier schéma regroupe inscription et connexion. Aujourd’hui, [un seul compte](../fonctionnalites/compte.md) peut réunir les deux profils.
 
 ![Séquence d’inscription et de connexion du jalon 1](/img/schemas/sequence-inscription-jalon-1.png)
 
-[Image en pleine taille](/img/schemas/sequence-inscription-jalon-1.png) · [Annexe originale](https://drive.google.com/file/d/1vWZHLhTCm6O6TzHTbqJSlXrrbAPkUfZS/view)
+Vous pouvez [agrandir le schéma](/img/schemas/sequence-inscription-jalon-1.png) ou ouvrir [l’annexe du rapport](https://drive.google.com/file/d/1vWZHLhTCm6O6TzHTbqJSlXrrbAPkUfZS/view).
 
 </TabItem>
 <TabItem value="particulier" label="Parcours particulier">
 
-Le deuxième diagramme relie la découverte d’un profil aux échanges et à la clôture d’une mission telle qu’envisagée à ce jalon.
+Ce schéma va jusqu’à la fin de la mission. La version actuelle permet de [consulter une fiche](../fonctionnalites/annuaire.md) avant la mise en place de la messagerie.
 
 ![Séquence du parcours particulier du jalon 1](/img/schemas/sequence-particulier-jalon-1.png)
 
-[Image en pleine taille](/img/schemas/sequence-particulier-jalon-1.png) · [Annexe originale](https://drive.google.com/file/d/1WWqgu48OMOSh_6lFbnahZP80vvv8SIW4/view)
+Vous pouvez [agrandir le schéma](/img/schemas/sequence-particulier-jalon-1.png) ou ouvrir [l’annexe du rapport](https://drive.google.com/file/d/1WWqgu48OMOSh_6lFbnahZP80vvv8SIW4/view).
+
+</TabItem>
+<TabItem value="etudiant" label="Parcours étudiant">
+
+Le troisième diagramme suit le parcours de l’étudiant. Les [conditions de publication](../fonctionnalites/etudiant.md) précisent aujourd’hui le rôle du justificatif et de la formation.
+
+[Ouvrir le diagramme étudiant en PDF](/img/schemas/sequence-etudiant-jalon-1.pdf)
 
 </TabItem>
 </Tabs>
-
-Le dossier des [annexes de conception](../architecture/sources.md#conception-et-modélisation) référence le troisième diagramme du rapport. Le [modèle de données](../database/index.md) poursuit la conception en formalisant les relations entre les entités.

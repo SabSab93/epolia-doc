@@ -1,45 +1,87 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
-  dossier: ['getting-started/index', 'architecture/sources'],
-  conception: [
-    'conception/index',
-    'conception/cas-usage',
-    'conception/user-flows',
-    'conception/diagrammes-de-sequence',
-  ],
-  architecture: [
-    'architecture/index',
-    'architecture/stack',
-    'database/index',
+  guide: [
     {
       type: 'category',
-      label: 'Frontend',
-      link: {type: 'doc', id: 'frontend/index'},
-      items: ['frontend/installation', 'frontend/organisation'],
+      label: 'Fonctionnalités',
+      items: [
+        'fonctionnalites/index',
+        'fonctionnalites/compte',
+        'fonctionnalites/etudiant',
+        'fonctionnalites/annuaire',
+        'fonctionnalites/administration',
+      ],
     },
     {
       type: 'category',
-      label: 'Backend',
-      link: {type: 'doc', id: 'backend/index'},
-      items: ['backend/installation', 'backend/organisation'],
+      label: 'Démarrer',
+      items: [
+        'getting-started/index',
+        {type: 'doc', id: 'backend/installation', label: 'Installer le Back'},
+        {type: 'doc', id: 'frontend/installation', label: 'Installer le Front'},
+        {type: 'doc', id: 'architecture/admin', label: 'Ouvrir l’Admin'},
+      ],
     },
-    'architecture/admin',
-    'api/index',
-  ],
-  gestionProjet: [
-    'gestion-projet/index',
-    'gestion-projet/planification',
-    'gestion-projet/suivi',
-    'conventions/index',
-  ],
-  livraison: [
-    'ci-cd/index',
-    'ci-cd/cycle',
-    'ci-cd/tests',
-    'ci-cd/livrer-front',
-    'ci-cd/livrer-back',
-    'ci-cd/recette-sprints-5-6',
+    {
+      type: 'category',
+      label: 'Conception',
+      items: [
+        {type: 'doc', id: 'conception/index', label: 'Les besoins et les priorités'},
+        'conception/cas-usage',
+        {type: 'doc', id: 'conception/user-flows', label: 'Parcours des utilisateurs'},
+        'conception/diagrammes-de-sequence',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Architecture',
+      items: [
+        {type: 'doc', id: 'architecture/index', label: 'Vue d’ensemble'},
+        'architecture/stack',
+        'database/index',
+        'frontend/index',
+        'backend/index',
+        'api/index',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Conventions',
+      items: [
+        'conventions/index',
+        'conventions/git',
+        {type: 'doc', id: 'frontend/organisation', label: 'Front'},
+        {type: 'doc', id: 'backend/organisation', label: 'Back'},
+        'conventions/design',
+        'conventions/erreurs',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Travail en équipe',
+      items: [
+        {type: 'doc', id: 'gestion-projet/index', label: 'Rôles dans l’équipe'},
+        'gestion-projet/planification',
+        {type: 'doc', id: 'gestion-projet/suivi', label: 'Suivre un sprint'},
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Livraison',
+      items: [
+        'ci-cd/index',
+        'ci-cd/tags',
+        'ci-cd/cycle',
+        'ci-cd/tests',
+        {
+          type: 'category',
+          label: 'Mettre en ligne',
+          items: ['ci-cd/livrer-front', 'ci-cd/livrer-back'],
+        },
+      ],
+    },
+    'architecture/sources',
   ],
 };
 

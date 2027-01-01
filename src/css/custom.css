@@ -1,30 +1,150 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
+/* Lisibilité du texte, des liens et du code */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #1857a1;
+  --ifm-color-primary-dark: #154e91;
+  --ifm-color-primary-darker: #144a89;
+  --ifm-color-primary-darkest: #113d71;
+  --ifm-color-primary-light: #1b60b1;
+  --ifm-color-primary-lighter: #1c64b9;
+  --ifm-color-primary-lightest: #1f71d1;
+  --ifm-background-color: #fff;
+  --ifm-font-color-base: #24292f;
+  --muted: #515c69;
+  --wash: #f4f6f8;
+  --line: #dce1e7;
+  --ifm-font-family-base: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ifm-heading-font-weight: 650;
+  --ifm-heading-line-height: 1.3;
+  --ifm-line-height-base: 1.65;
+  --ifm-code-font-size: 90%;
+  --ifm-code-background: var(--wash);
+  --ifm-navbar-shadow: none;
+  --ifm-menu-color: var(--muted);
+  --ifm-menu-color-background-active: #edf4fe;
+  --ifm-toc-border-color: var(--line);
+  --ifm-table-border-color: var(--line);
+  --ifm-table-stripe-background: transparent;
+  --ifm-tabs-color: var(--muted);
+  --docusaurus-highlighted-code-line-bg: rgb(26 92 174 / 9%);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+html[data-theme='dark'] {
+  --ifm-color-primary: #91c4ff;
+  --ifm-color-primary-dark: #78b7ff;
+  --ifm-color-primary-darker: #6bb0ff;
+  --ifm-color-primary-darkest: #54a4ff;
+  --ifm-color-primary-light: #a7d0ff;
+  --ifm-color-primary-lighter: #b6d8ff;
+  --ifm-color-primary-lightest: #dcedff;
+  --ifm-background-color: #191c20;
+  --ifm-background-surface-color: #191c20;
+  --ifm-font-color-base: #ecedf0;
+  --ifm-menu-color-background-active: #24354a;
+  --muted: #bdc5d0;
+  --wash: #24282e;
+  --line: #3c444f;
+  --docusaurus-highlighted-code-line-bg: rgb(145 196 255 / 13%);
+}
+
+.navbar {
+  border-bottom: 1px solid var(--line);
+  padding-inline: clamp(1rem, 2vw, 2rem);
+}
+.navbar__brand { margin-right: 1.5rem; }
+.navbar__title { font-size: 1.1rem; }
+.navbar__link { font-size: 0.94rem; font-weight: 500; }
+.navbar__link--active { text-decoration: underline; text-underline-offset: 0.45em; }
+.theme-doc-sidebar-container { border-right: 1px solid var(--line) !important; }
+.theme-doc-sidebar-menu { padding: 0.8rem 0.5rem; }
+.menu__link {
+  padding: 0.52rem 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.menu__link--active { font-weight: 600; }
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  font-size: 0.98rem;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+.menu__list .menu__list { border-left: 1px solid var(--line); margin-left: 1.2rem; padding-left: 0.55rem; }
+.breadcrumbs__link { color: var(--muted); font-size: 0.86rem; }
+.table-of-contents { font-size: 0.9rem; line-height: 1.5; }
+.table-of-contents__link { overflow-wrap: anywhere; }
+.footer {
+  --ifm-footer-background-color: var(--wash);
+  --ifm-footer-color: var(--muted);
+  --ifm-footer-title-color: var(--ifm-font-color-base);
+  --ifm-footer-link-color: var(--ifm-color-primary);
+  border-top: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+
+/* Lecture */
+.theme-doc-markdown {
+  max-width: 54rem;
+  overflow-wrap: anywhere;
+}
+.theme-doc-markdown h1 {
+  font-size: clamp(1.8rem, 3.1vw, 2.45rem);
+  margin: 0.55em 0;
+  text-wrap: balance;
+}
+.theme-doc-markdown h2 {
+  font-size: clamp(1.4rem, 2.25vw, 1.75rem);
+  margin: 2rem 0 0.85rem;
+  text-wrap: balance;
+}
+.theme-doc-markdown h3 {
+  font-size: 1.15rem;
+  margin: 1.6rem 0 0.6rem;
+}
+.theme-doc-markdown p, .theme-doc-markdown li { max-width: 75ch; }
+.theme-doc-markdown p { margin-bottom: 1rem; }
+.theme-doc-markdown :is(p, li, td, details) a:not(.hash-link) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.theme-doc-markdown a:hover { text-decoration-thickness: 2px; }
+.theme-doc-markdown :not(pre) > code { white-space: normal; border: 0; }
+.theme-doc-markdown pre { line-height: 1.6; }
+.theme-doc-markdown table { font-size: 0.96rem; line-height: 1.55; }
+.theme-doc-markdown th { background: var(--wash); text-align: left; }
+.theme-doc-markdown :is(td, th) { vertical-align: top; min-width: 8rem; }
+.theme-doc-markdown .tabs { gap: 1.4rem; border-bottom: 1px solid var(--line); }
+.theme-doc-markdown .tabs__item {
+  padding: 0.8rem 0.15rem;
+  font-size: 1rem;
+  border-bottom-width: 3px;
+  font-weight: 600;
+}
+.theme-doc-markdown [role=tabpanel] > h3:first-child { margin-top: 1.2rem; }
+.theme-doc-markdown details { box-shadow: none; background: var(--wash); border: 1px solid var(--line); }
+.theme-doc-markdown summary { color: var(--ifm-font-color-base); font-weight: 600; }
+.theme-doc-markdown [id] { scroll-margin-top: calc(var(--ifm-navbar-height) + 1.5rem); }
+.pagination-nav__link { border-color: var(--line); }
+:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 3px; }
+
+@media (min-width: 997px) {
+  main .theme-doc-breadcrumbs { margin-top: 1rem; }
+  main article, main .pagination-nav { max-width: 54rem; margin-inline: auto; }
+  main article { padding-inline: clamp(0.5rem, 2.2vw, 2rem); }
+  .theme-doc-toc-desktop { padding-top: 1.35rem; }
+}
+
+@media (max-width: 600px) {
+  .breadcrumbs__link { padding-inline: 0.3rem; font-size: 0.8rem; }
+  .breadcrumbs__item:not(:last-child)::after { margin-inline: 0.25rem; }
+  .theme-doc-markdown .tabs { gap: 1rem; flex-wrap: wrap; }
+  .theme-doc-markdown .tabs__item { font-size: 0.94rem; }
+  .theme-doc-markdown :is(td, th) { min-width: 7rem; }
+  .theme-doc-markdown pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pagination-nav { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .pagination-nav__link--next { grid-column: 1; }
+}
+
+.theme-doc-markdown [role=tabpanel] > h2 {
+  font-size: 1.3rem;
+  margin: 1.6rem 0 0.6rem;
 }

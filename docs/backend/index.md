@@ -1,17 +1,15 @@
 ---
-title: Backend
+title: Le rôle du Back
 ---
 
-# Backend
+# Le rôle du Back
 
-L’API s’exécute dans un seul processus Express et TypeScript. Son organisation par domaines rapproche les routes, les règles métier et leur contrat OpenAPI. Les contrôles partagés couvrent la validation des entrées, le traitement des erreurs, la configuration HTTP et les autorisations. Prisma fournit le client d’accès à PostgreSQL. [Point d’entrée Express](https://github.com/SabSab93/epolia-back/blob/main/src/app.ts) · [Réorganisation par domaines](https://github.com/SabSab93/epolia-back/pull/120)
+Le Back détermine quelles données chaque personne peut consulter ou modifier. Le serveur applique les mêmes contrôles pour l’application web et mobile.
 
-Le frontend appelle l’API pour les opérations métier. Le serveur valide la session, vérifie le rôle ou le droit du propriétaire selon la ressource, puis décide des données visibles. La responsabilité de ces contrôles reste au backend pour tous les clients. [API et contrat OpenAPI](../api/index.md) · [Modèle de données](../database/index.md)
+## Suivre une route de bout en bout
 
-## Travailler dans le dépôt
+Commencez par [`src/app.ts`](https://github.com/SabSab93/epolia-back/blob/main/src/app.ts). Ce fichier relie le routeur d’authentification au chemin `/api`. Dans le [module Auth](https://github.com/SabSab93/epolia-back/tree/main/src/modules/auth), `auth.routes.ts` déclare chaque route et `openapi.ts` décrit les données attendues. Le fichier `src/config/swagger.ts` rassemble ces descriptions dans la documentation de l’API.
 
-- [Installer et démarrer](./installation.md)
-- [Comprendre les dossiers et les conventions](./organisation.md)
-- [Contrôler et livrer une version du Back](../ci-cd/livrer-back.md)
-- [Consulter les parcours API](../api/index.md)
-- [Créer un tag dans le bon dépôt](../ci-cd/index.md#créer-un-tag-et-suivre-une-livraison)
+Vous trouverez les [tests d’authentification](https://github.com/SabSab93/epolia-back/tree/main/tests/auth) dans `tests/auth/`. Le fichier `auth.routes.spec.ts` vérifie les réponses des routes.
+
+[Consulter l’API dans Swagger](../api/index.md) · [Installer le Back](./installation.md) · [Organisation du code](./organisation.md) · [Livrer une version](../ci-cd/livrer-back.md)

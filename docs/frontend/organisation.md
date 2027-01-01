@@ -1,13 +1,12 @@
 ---
-title: Organisation du dépôt frontend
-sidebar_label: Organisation des dossiers
+title: Conventions du Front
 ---
 
-# Organisation du dépôt frontend
+# Conventions du Front
 
-Le code métier est regroupé par domaine. Les domaines présents comprennent `auth`, `onboarding`, `services` et `studies`. Créer un dossier lorsqu’une responsabilité réelle le justifie.
+Les écrans sont regroupés par domaine dans `src/domains/`. Par exemple, `auth` regroupe la connexion et `studies` le parcours d’études.
 
-| Emplacement | Ce qu’on y range |
+| Emplacement | Contenu |
 | --- | --- |
 | `src/main.ts`, `src/App.vue` | Démarrage de Vue, de Pinia et du routeur, puis structure générale de l’application |
 | `src/router/` | Routes et règles de navigation Vue Router |
@@ -17,37 +16,34 @@ Le code métier est regroupé par domaine. Les domaines présents comprennent `a
 | `src/assets/`, `public/` | Styles, polices et images côté source, puis fichiers statiques servis directement pour `public/` |
 | `src/tests/`, `.storybook/`, `android/` | Suites Vitest, configuration Storybook et projet Android natif |
 
-[Arborescence Front](https://github.com/SabSab93/epolia-front/tree/main/src) · [Conventions du dépôt](https://github.com/SabSab93/epolia-front/blob/main/AGENTS.md)
+Avant de créer un dossier, vérifiez [l’arborescence du Front](https://github.com/SabSab93/epolia-front/tree/main/src) et les [conventions du dépôt](https://github.com/SabSab93/epolia-front/blob/main/AGENTS.md).
 
-## Où ajouter un fichier
+## Fichiers d’un domaine
 
-- Une page complète va dans `views/` et un composant propre au domaine dans `components/`.
-- La logique du parcours et l’état réactif associé vont dans `composables/`, avec un fichier et une fonction `use<NomDuComposant>`. Garder le template avant le script, puis les styles s’ils sont nécessaires. Réutiliser Pinia dans `stores/` pour l’état réellement partagé.
-- Les appels HTTP vont dans `api/` et passent par `@/shared/api/apiClient`. Placer les interfaces échangées avec l’API dans `models/dtos/` et les modèles internes dans `models/types/` ou `models/enums/`. Réutiliser les modèles existants et contrôler les données reçues. Pour les nouveaux noms, les interfaces commencent par `I`, les interfaces API finissent par `Dto`, les alias par `Types` et les enums par `Enum`.
+Placez les pages dans `views/` et leurs composants dans `components/`. Le fichier Vue commence par le template, suivi du script puis des styles. La logique de l’écran va dans `composables/use<NomDuComposant>`. Réservez `stores/` à l’état partagé.
+
+Les appels HTTP partent de `api/` et passent par `@/shared/api/apiClient`. Les imports internes utilisent `@/` pour désigner `src/`, y compris dans les tests.
 
 ## Tests et modèles
 
-Le test reprend le chemin du code sous `src/tests/`. Les stories communes vont dans `src/shared/components/stories/`. Leurs tests d’interaction vont dans `src/tests/storybook/components/` et les tests directs du composant dans `src/tests/shared/components/`.
+Un DTO décrit les données échangées avec l’API. Un modèle d’affichage peut ne retenir qu’une partie de ces données. Dans l’annuaire, `IStudentResultDto` décrit le résultat reçu et `IStudentCard` les données utilisées par la carte d’un étudiant.
 
-Pour les échanges HTTP, réutiliser les interfaces `I…Dto` du domaine. Valider le JSON à la réception. Réserver les types propres à un composant à ses props. Les seules briques transversales vont dans `shared/`.
+| Usage | Dossier du domaine | Exemple |
+| --- | --- | --- |
+| Échange avec l’API | `models/dtos/` | [IStudentResultDto](https://github.com/SabSab93/epolia-front/blob/main/src/domains/profile/models/dtos/studentDirectory.dto.ts) |
+| Interface interne | `models/types/` | [IStudentCard](https://github.com/SabSab93/epolia-front/blob/main/src/domains/profile/models/types/studentCard.types.ts) |
+| Alias de type | `models/types/` | [MapPanelTypes](https://github.com/SabSab93/epolia-front/blob/main/src/domains/profile/models/types/directoryMap.types.ts) |
+| Énumération | `models/enums/` | [AccountRoleEnum](https://github.com/SabSab93/epolia-front/blob/main/src/domains/auth/models/enums/accountRole.enum.ts) |
 
-Utiliser les imports internes `@/...`, avec `@` qui désigne `src/`, y compris entre deux fichiers du même dossier et dans les tests. Utiliser les composants et tokens Epolia existants pour les éléments partagés. [Design system](https://github.com/SabSab93/epolia-front/blob/main/docs/design-system.md)
+Pour les nouveaux modèles, préfixez les interfaces par `I`. Les contrats d’API se terminent par `Dto`, les alias par `Types` et les énumérations par `Enum`. Certains anciens noms comme `LoginInputDto` restent en usage.
 
-## Suivre un appel de bout en bout
+Contrôlez les données reçues à l’exécution. Une interface TypeScript ne valide pas le JSON.
 
-Dans le domaine `auth`, la vue `LoginView.vue` appelle le composable `useLoginForm`. Le composable délègue la session à `authStore`. Le fichier `api/authApi.ts` appelle ensuite le client HTTP commun. Le test de la vue est dans `src/tests/domains/auth/views/LoginView.spec.ts`. [Domaine Auth](https://github.com/SabSab93/epolia-front/tree/main/src/domains/auth) · [Client HTTP](https://github.com/SabSab93/epolia-front/blob/main/src/shared/api/apiClient.ts)
+Pour un test, reprenez le chemin du fichier sous `src/tests/`. Les exemples des composants partagés vont dans `src/shared/components/stories/` et leurs tests d’interaction dans `src/tests/storybook/components/`.
 
-## Appels API et session
+Les [conventions du tableau de bord Admin](https://github.com/SabSab93/epolia/blob/main/dashboard/AGENTS.md) reprennent ces règles de nommage dans `dashboard/`.
 
-`apiFetch(path, options)` construit l’URL, garde les options de `fetch` et propose `Accept: application/json`. Le domaine choisit le type du corps et traite la `Response`, même vide. Un échec HTTP produit une `ApiError`. Les vues délèguent les échanges au domaine.
-
-Le store Pinia partage la session. Une route privée porte `meta.requiresAuth`. Au redémarrage, `/api/auth/me` confirme l’accès. Dans le navigateur, le jeton reste dans `sessionStorage` pour la durée de l’onglet. Sur appareil, le [stockage sécurisé Capacitor](https://github.com/aparajita/capacitor-secure-storage/blob/v7.1.3/README.md) utilise le Keystore Android et le trousseau iOS.
-
-L’adresse e-mail est commune aux deux rôles. La confirmation reste accessible avant vérification. La correction par `PATCH /api/auth/email-verification` conserve le compte et ses brouillons. Une correction enregistrée invalide les codes précédents même si l’envoi échoue. Le délai partagé avec la demande de renvoi est disponible dans `GET /api/auth/me`.
-
-## Études et vérification du statut étudiant
-
-La date de début des études est obligatoire. La date de fin prévue est facultative. Epolia prévoit une vérification du statut étudiant chaque année, y compris lorsque la date de fin est inconnue.
+## Données de formation
 
 ### Intitulés de formation en saisie manuelle
 
