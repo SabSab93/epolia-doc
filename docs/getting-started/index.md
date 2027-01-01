@@ -61,3 +61,5 @@ Ouvrez [Epolia](http://localhost:5173) ou utilisez l’adresse indiquée dans le
 </Tabs>
 
 L’équipe peut aussi [lancer l’Admin](../architecture/admin.md) séparément.
+
+Avant de proposer une modification, consultez les [conventions Git](../conventions/git.md) et les [contrôles avant fusion](../ci-cd/cycle.mdx).

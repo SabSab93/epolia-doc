@@ -3,13 +3,14 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './Ecosysteme.module.css';
 
 type Props = {
-  schema: 'architecture' | 'outils' | 'environnements';
+  schema: 'architecture' | 'outils' | 'environnements' | 'donnees' | 'publication';
   titre: string;
   children?: ReactNode;
 };
 
 export default function Ecosysteme({schema, titre, children}: Props): ReactNode {
   const fichier = useBaseUrl(`/img/schemas/${schema}-epolia.svg`);
+  const ratio = schema === 'donnees' ? '3 / 2' : '1';
   return (
     <figure className={styles.figure}>
       {children && <div className={styles.compact}>{children}</div>}
@@ -17,8 +18,7 @@ export default function Ecosysteme({schema, titre, children}: Props): ReactNode 
         aria-label={titre}
         type="image/svg+xml"
         data={fichier}
-        width="1320"
-        height="1320">
+        style={{aspectRatio: ratio}}>
         <img src={fichier} alt={titre} />
       </object>
       <figcaption>

@@ -61,9 +61,10 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Travail en équipe',
       items: [
-        {type: 'doc', id: 'gestion-projet/index', label: 'Rôles dans l’équipe'},
+        'gestion-projet/index',
         'gestion-projet/planification',
-        {type: 'doc', id: 'gestion-projet/suivi', label: 'Suivre un sprint'},
+        'gestion-projet/suivi',
+        'gestion-projet/git',
       ],
     },
     {
@@ -73,6 +74,19 @@ const sidebars: SidebarsConfig = {
         'ci-cd/index',
         'ci-cd/tags',
         'ci-cd/cycle',
+        {
+          type: 'category',
+          label: 'Workflows GitHub',
+          link: {type: 'doc', id: 'ci-cd/workflows/index'},
+          items: [
+            'ci-cd/workflows/quality-check',
+            'ci-cd/workflows/deployment',
+            'ci-cd/workflows/release-pr',
+            'ci-cd/workflows/rollback',
+            'ci-cd/workflows/monitoring',
+          ],
+        },
+        'ci-cd/incidents',
         'ci-cd/tests',
         {
           type: 'category',

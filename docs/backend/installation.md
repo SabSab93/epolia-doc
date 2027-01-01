@@ -60,7 +60,7 @@ Pour les démarrages suivants, utilisez l’onglet « Déjà installé » du [gu
 
 ## Configuration du serveur
 
-Pour chaque environnement, fournir les valeurs hors de Git. La version d’inscription de test est `cgu-test-v1`. La reporter dans `REGISTRATION_TERMS_VERSION` pour tester l’inscription avec le Front. Laisser les services d’envoi désactivés pendant les essais isolés.
+Pour tester l’inscription avec le Front, utilisez `REGISTRATION_TERMS_VERSION=cgu-test-v1`. Gardez la configuration hors de Git et désactivez les envois de courriels pendant les essais isolés.
 
 | Paramètres | Utilisation |
 | --- | --- |

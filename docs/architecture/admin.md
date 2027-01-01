@@ -70,7 +70,9 @@ Les changements dans `src/` sont pris en compte automatiquement. Relancez les se
 | `server/src/modules/` | Contrôle de session, permissions et opérations autorisées. |
 | `server/prisma/` | Modèle et migrations de la base Admin. |
 
-Dans `dashboard/`, lancer `npm run typecheck`, `npm run lint`, `npm test` et `npm run build`. Utiliser `npm run storybook` pour consulter les composants. Dans `server/`, exécuter d’abord `npm ci` puis `npm run prisma:generate` avant les contrôles de types, de lint, de tests et de compilation.
+Dans `dashboard/`, lancez `npm run typecheck`, `npm run lint`, `npm test` et `npm run build`. Pour consulter les composants, ouvrez Storybook avec `npm run storybook`.
+
+Dans `server/`, lancez `npm ci` puis `npm run prisma:generate` avant de vérifier les types, le lint, les tests et la compilation.
 
 ## Guides de l’équipe
 
@@ -82,4 +84,5 @@ Dans `dashboard/`, lancer `npm run typecheck`, `npm run lint`, `npm test` et `np
 
 [Conventions des composants et des styles](https://github.com/SabSab93/epolia/blob/main/dashboard/docs/design-system.md).
 
-[Choisir un tag et publier](../ci-cd/tags.md) · [Retour arrière](../ci-cd/cycle.mdx#retour-à-la-version-précédente)
+[Choisir un tag et publier](../ci-cd/tags.md?depot=admin)<br />
+[Retour arrière](../ci-cd/workflows/rollback.md)

@@ -10,4 +10,4 @@ Le diagramme du printemps 2026 distingue les actions du visiteur, du particulier
 
 Vous pouvez [agrandir le schéma](/img/schemas/use-cases-jalon-1.jpg), consulter [l’annexe du rapport](https://drive.google.com/file/d/1G5MkbFaxGyfrmDSGRXJ9Dnjni2DL3BFV/view) ou retrouver le travail dans [Miro](https://miro.com/app/board/uXjVGnEls5k=/).
 
-Les [parcours à l’écran](./user-flows.mdx) montrent les choix proposés à la personne. Les [diagrammes de séquence](./diagrammes-de-sequence.mdx) décrivent ce qui se passe côté serveur.
+Les [parcours à l’écran](./user-flows.mdx) montrent les choix possibles à chaque étape. Les [diagrammes de séquence](./diagrammes-de-sequence.mdx) décrivent ce qui se passe côté serveur.

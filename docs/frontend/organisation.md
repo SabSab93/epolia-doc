@@ -20,7 +20,9 @@ Avant de créer un dossier, vérifiez [l’arborescence du Front](https://github
 
 ## Fichiers d’un domaine
 
-Placez les pages dans `views/` et leurs composants dans `components/`. Le fichier Vue commence par le template, suivi du script puis des styles. La logique de l’écran va dans `composables/use<NomDuComposant>`. Réservez `stores/` à l’état partagé.
+Rangez les pages dans `views/` et leurs composants dans `components/`. Dans un fichier Vue, placez le template avant le script et les styles.
+
+La logique de l’écran va dans `composables/use<NomDuComposant>`. Réservez `stores/` à l’état partagé.
 
 Les appels HTTP partent de `api/` et passent par `@/shared/api/apiClient`. Les imports internes utilisent `@/` pour désigner `src/`, y compris dans les tests.
 
@@ -45,6 +47,8 @@ Les [conventions du tableau de bord Admin](https://github.com/SabSab93/epolia/bl
 
 ## Données de formation
 
-### Intitulés de formation en saisie manuelle
+À la première recherche, le Front charge les intitulés et sigles de formation sur l’appareil. Il conserve les intitulés de 150 caractères maximum, la limite du profil étudiant.
 
-Le champ recherche sur l’appareil, sans quota quotidien, parmi les intitulés et sigles de l’export [Idéo-Formations initiales en France](https://www.data.gouv.fr/datasets/ideo-formations-initiales-en-france), produit par l’Onisep sous [licence ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). L’index est chargé à la première recherche et contient les intitulés acceptés par le profil étudiant (150 caractères maximum). L’index dérivé est distribué sous cette même licence. Pour l’actualiser avant une version, exécuter `node scripts/update-onisep-titles.mjs`.
+L’index provient de l’export [Idéo-Formations initiales en France](https://www.data.gouv.fr/datasets/ideo-formations-initiales-en-france) de l’Onisep. L’export et l’index dérivé sont distribués sous [licence ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+Pour actualiser l’index, lancez `node scripts/update-onisep-titles.mjs`.

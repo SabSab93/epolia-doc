@@ -24,6 +24,6 @@ L’équipe examine les dossiers et les propositions de prestation. Certaines op
 
 ## De la conception à l’application
 
-Les [parcours à l’écran](../conception/user-flows.mdx) et les [diagrammes de séquence](../conception/diagrammes-de-sequence.mdx) du printemps 2026 allaient jusqu’à la fin d’une mission. Dans la version examinée le 28 décembre 2026, le parcours s’arrête à la fiche de l’étudiant.
+Le [diagramme de séquence actuel](../conception/diagrammes-de-sequence.mdx) suit le profil de l’inscription à la recherche dans l’annuaire.
 
-La [messagerie, les missions et les avis](./annuaire.md#mise-en-relation) figurent donc parmi les fonctions prévues.
+Les [premières maquettes](../conception/user-flows.mdx) allaient jusqu’à la fin d’une mission. La [messagerie, les missions et les avis](./annuaire.md#mise-en-relation) restent à développer.

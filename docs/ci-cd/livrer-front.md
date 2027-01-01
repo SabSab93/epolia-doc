@@ -6,7 +6,9 @@ title: Livrer le Front
 
 ## Version de l’application
 
-Vérifiez que la version est identique dans `package.json`, les champs `version` et `packages[""].version` de `package-lock.json` et `versionName` dans `android/app/build.gradle`. Depuis la racine du Front, comparez votre branche à la référence à jour.
+Comparez la version du `package.json` aux champs `version` et `packages[""].version` du `package-lock.json`. Sur Android, `versionName` dans `android/app/build.gradle` doit indiquer la même version.
+
+Depuis la racine du Front, lancez le contrôle par rapport à `main`.
 
 ```bash
 npm ci
@@ -54,7 +56,7 @@ EPOLIA_WEB_TARGET=dev VITE_API_URL=https://epolia-api-dev.onrender.com \
 
 ## Publication et contrôle
 
-[Choisissez le tag du Front](./tags.md). Sur Vercel, la mention « Production » peut désigner le domaine stable du projet de test. Vérifiez le nom du projet, `epolia-dev` ou `epolia-pp`.
+[Choisissez le tag du Front](./tags.md?depot=front). Sur Vercel, la mention « Production » peut désigner le domaine stable du projet de test. Vérifiez le nom du projet, `epolia-dev` ou `epolia-pp`.
 
 Après connexion à la préproduction, rechargez l’annuaire et ouvrez directement une fiche. Dans l’onglet Réseau, vérifiez que `GET /api/student-profiles` répond avec le statut 200 et que l’origine autorisée correspond au site.
 
@@ -72,4 +74,4 @@ npm run test -- src/tests/webBuild.spec.ts
 npm run test -- src/tests/webRelease.spec.ts
 ```
 
-Les essais utilisent des réponses simulées et des tags temporaires. Pour restaurer le site, suivez le [guide du retour arrière](./cycle.mdx#retour-à-la-version-précédente).
+Les essais utilisent des réponses simulées et des tags temporaires. Pour restaurer le site, suivez le [guide du retour arrière](./workflows/rollback.md).

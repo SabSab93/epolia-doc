@@ -19,32 +19,32 @@ Les tags du schéma ouvrent les commandes du dépôt concerné. Une **simulation
 
 <Ecosysteme schema="environnements" titre="Cibles de livraison du Front, du Back, de l’Admin et de la documentation">
 
-**DEV · Développement**
+**Développement (DEV)**
 
-[Front](./tags.md?depot=front) · `dev-123-rc0`<br />
+[Front](./tags.md?depot=front) `dev-123-rc0`<br />
 Simulation pour le site de test sur Vercel.
 
-[Back](./tags.md?depot=back) · `test-annuaire` ou `v1.0.0-rc0`<br />
+[Back](./tags.md?depot=back) `test-annuaire` ou `v1.0.0-rc0`<br />
 Simulation sur Render. L’image Docker peut être publiée.
 
-[Admin](./tags.md?depot=admin) · `dev-v1.0.2-rc1`<br />
+[Admin](./tags.md?depot=admin) `dev-v1.0.2-rc1`<br />
 Publication automatique sur Vercel avec la base Admin DEV.
 
-**PP · Préproduction**
+**Préproduction (PP)**
 
-[Front](./tags.md?depot=front) · `pp-v0.1.0-rc1`<br />
+[Front](./tags.md?depot=front) `pp-v0.1.0-rc1`<br />
 Publication automatique sur le site protégé de Vercel. Il utilise l’API DEV sur Render et sa base Supabase. L’Admin n’a pas de site PP.
 
-**PROD · Production**
+**Production (PROD)**
 
-[Front](./tags.md?depot=front) · `v0.1.0`<br />
-[Back](./tags.md?depot=back) · `v1.0.0`<br />
+[Front](./tags.md?depot=front) `v0.1.0`<br />
+[Back](./tags.md?depot=back) `v1.0.0`<br />
 Les deux mises en ligne restent simulées après confirmation.
 
-[Admin](./tags.md?depot=admin) · `v1.0.2`<br />
+[Admin](./tags.md?depot=admin) `v1.0.2`<br />
 Publication après accord sur Vercel avec une base distincte.
 
-[Documentation](../conventions/index.md#publication-sur-vercel) · `main`<br />
+[Documentation](../conventions/index.md#publication-sur-vercel) `main`<br />
 Publication prévue sur Vercel en production uniquement, sans tag.
 
 </Ecosysteme>

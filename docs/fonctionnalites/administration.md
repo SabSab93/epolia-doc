@@ -14,7 +14,7 @@ La personne habilitée examine le document et la formation déclarée. Elle acce
 
 La proposition d’un étudiant reste privée. Pour l’accepter, l’équipe doit trouver une prestation du même domaine avec un intitulé correspondant. En cas de refus, elle explique sa décision.
 
-L’acceptation ne crée rien dans le catalogue et ne change pas les prestations du profil. L’équipe a testé les deux décisions en local. [La vérification en ligne reste à faire](../ci-cd/tests.md#modération-des-prestations).
+L’acceptation laisse le catalogue et le profil inchangés. L’équipe a testé les deux décisions en local. [La vérification en ligne reste à faire](../ci-cd/tests.md#modération-des-prestations).
 
 ## Pilotage du projet
 

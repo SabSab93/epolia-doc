@@ -22,9 +22,9 @@ Chaque logo ouvre la documentation de l’outil ou la source des données.
 
 En DEV, l’équipe prévoit d’exécuter l’antivirus [ClamAV](https://docs.clamav.net/) dans un conteneur Docker sur une **machine virtuelle Azure**. Le démarrage à la demande limite les frais de calcul entre deux dépôts.
 
-À l’ouverture du formulaire, le Back demande à Azure API Management de démarrer la machine si nécessaire. La passerelle reçoit uniquement la commande de démarrage. **Le justificatif reste sur l’appareil de l’étudiant jusqu’à la confirmation de l’envoi.**
+À l’ouverture du formulaire, le Back demande à Azure API Management de démarrer la machine si nécessaire. La passerelle reçoit seulement cette commande. **Le justificatif reste sur l’appareil de l’étudiant jusqu’à la confirmation de l’envoi.**
 
-Dans cette configuration, le Back transmet le fichier à ClamAV après confirmation, via une connexion TLS distincte avec authentification mutuelle. Il l’enregistre dans [Supabase Storage](https://supabase.com/docs/guides/storage) uniquement si l’antivirus le déclare sain. Si ClamAV ne répond pas, le dépôt s’interrompt.
+Après confirmation, le Back transmet le fichier à ClamAV sur une connexion TLS distincte avec authentification mutuelle. Il l’enregistre dans [Supabase Storage](https://supabase.com/docs/guides/storage) uniquement si l’antivirus le déclare sain. Si ClamAV ne répond pas, le dépôt s’interrompt.
 
 <details>
 <summary>État des tests en DEV</summary>
@@ -50,7 +50,7 @@ Pour les adresses des établissements, le Front interroge le [service de géocod
 
 La [carte](https://github.com/SabSab93/epolia-front/blob/main/src/domains/profile/composables/useDirectoryMap.ts) charge les [tuiles via le Back](https://github.com/SabSab93/epolia-back/blob/main/src/modules/students/directory/map-tiles.routes.ts). Crédits cartographiques [OpenMapTiles](https://openmaptiles.org/) et [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
-L’Onisep fournit deux exports distincts. Le Front conserve un [index local des intitulés](../frontend/organisation.md#intitulés-de-formation-en-saisie-manuelle) pour la saisie manuelle. Le Back importe les établissements et les formations du territoire dans son [annuaire](https://github.com/SabSab93/epolia-back/blob/main/prisma/catalog/education-directory.md).
+L’Onisep fournit deux exports distincts. Le Front conserve un [index local des intitulés](../frontend/organisation.md#données-de-formation) pour la saisie manuelle. Le Back importe les établissements et les formations du territoire dans son [annuaire](https://github.com/SabSab93/epolia-back/blob/main/prisma/catalog/education-directory.md).
 
 </details>
 
@@ -89,7 +89,7 @@ TypeScript vérifie les types, ESLint analyse le code et Prettier harmonise sa p
 <details>
 <summary>Contrôles locaux et intégration continue</summary>
 
-Sur le Front, Husky lance `lint-staged` avant un commit. Sur le Back, Husky lance Commitlint et le contrôle du nom de branche. Ces deux vérifications du Back émettent des avertissements.
+Husky lance les [contrôles locaux](../conventions/git.md#choisir-le-type) du Front et du Back. [Quality Check](../ci-cd/workflows/quality-check.mdx) vérifie ensuite les modifications sur GitHub.
 
 GitHub Actions teste les migrations du [Back](https://github.com/SabSab93/epolia-back/blob/main/.github/workflows/ci.yml) et le [serveur Admin](https://github.com/SabSab93/epolia/blob/main/.github/workflows/ci.yml) sur PostgreSQL 14. La base du Back en local utilise PostgreSQL 16.
 
@@ -97,11 +97,9 @@ GitHub Actions teste les migrations du [Back](https://github.com/SabSab93/epolia
 
 ## Supervision et alertes
 
-Le [workflow de supervision](https://github.com/SabSab93/epolia-back/blob/main/.github/workflows/monitoring.yml) relève le trafic du Front en préproduction et des deux sites Admin toutes les cinq minutes. Il relève aussi l’état des livraisons toutes les six heures.
+Le workflow [Monitoring](../ci-cd/workflows/monitoring.md) transmet les mesures de trafic et de livraison à Grafana Cloud au format Prometheus. Les [relevés de consommation](https://github.com/SabSab93/epolia-back/blob/main/monitoring/README.md) des hébergeurs restent manuels. Les compteurs de l’API sont désactivés par défaut.
 
-Grafana Cloud affiche les mesures au format Prometheus. Les [relevés de consommation](https://github.com/SabSab93/epolia-back/blob/main/monitoring/README.md) des hébergeurs restent manuels. Les compteurs de l’API sont désactivés par défaut.
-
-En cas d’incident, Grafana doit envoyer une alerte dans le canal privé de supervision sur Teams, puis signaler le retour à la normale. La [vérification de ces deux notifications](../ci-cd/tests.md#justificatifs-et-supervision) reste à faire.
+Grafana doit signaler l’incident et le retour à la normale dans le canal privé de supervision sur Teams. La [vérification de ces deux notifications](../ci-cd/tests.md#justificatifs-et-supervision) reste à faire. [Exemple de diagnostic sur l’Admin](../ci-cd/incidents.md).
 
 </TabItem>
 </Tabs>
@@ -163,7 +161,8 @@ MDX permet d’intégrer les onglets et les schémas aux pages Markdown. Prism c
 </TabItem>
 </Tabs>
 
-[Voir les environnements](../ci-cd/index.md) · [Suivre la livraison d’une image Docker](../ci-cd/livrer-back.md#tags-et-image-docker-du-back)
+[Voir les environnements](../ci-cd/index.md)<br />
+[Suivre la livraison d’une image Docker](../ci-cd/livrer-back.md#tags-et-image-docker-du-back)
 
 <details>
 <summary>Évolution de l’architecture depuis la première maquette</summary>

@@ -19,11 +19,13 @@ Conservez les noms attendus par les bibliothèques et les valeurs échangées av
 
 Regroupez les fichiers par domaine. Avant d’ajouter un modèle ou un composant, recherchez son équivalent dans le domaine concerné. Les éléments communs à plusieurs domaines peuvent être partagés.
 
-[Front](../frontend/organisation.md) et [Back](../backend/organisation.md) décrivent le rangement des fichiers, les modèles et les tests. Les pages [Design system](./design.md) et [Gestion des erreurs](./erreurs.md) précisent les conventions d’affichage.
+Consultez les conventions du [Front](../frontend/organisation.md) ou du [Back](../backend/organisation.md) pour les fichiers, les modèles et les tests. Pour l’affichage, référez-vous au [design system](./design.md) et aux [messages d’erreur](./erreurs.md).
 
 ## Contribution
 
-Suivez les [conventions Git](./git.md) pour préparer une branche et demander une relecture. Une évolution du contrat d’API doit être vérifiée côté serveur et dans les interfaces qui l’utilisent. Gardez les fichiers `.env`, les clés et les identifiants hors de Git.
+Les [règles Git de l’équipe](../gestion-projet/git.md) couvrent le travail jusqu’à la fusion. Les [conventions de nommage](./git.md) donnent des exemples de branches, de commits et de pull requests.
+
+Si l’API évolue, vérifiez le serveur et les interfaces concernées. Gardez les fichiers `.env`, les clés et les identifiants hors de Git.
 
 ## Modifier la documentation
 
