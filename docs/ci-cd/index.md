@@ -1,48 +1,81 @@
 ---
-title: Environnements et versioning
+title: Environnements
+hide_table_of_contents: true
+description: Environnements de test, séparation de la production et évolution des choix d’hébergement.
 ---
 
-# Environnements et versioning
+import Ecosysteme from '@site/src/components/Ecosysteme';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-Au jalon 2, l’équipe a distingué le travail local, le développement partagé, la préproduction et la production. L’objectif était de protéger la version livrée en donnant à l’équipe un espace pour expérimenter, puis en validant un ensemble de changements avant sa diffusion. [Annexe Versioning, environnement technique et cycle de livraison](https://drive.google.com/file/d/1QPbPnfTGKGHaRJtGV29KuhN7IXLWJ2h-/view)
+# Environnements
 
-La [recette des sprints 5 et 6](./recette-sprints-5-6.md) distingue les versions observées, les contrôles locaux, les simulations et les raccordements à valider au 28 décembre 2026.
+Le Front a trois environnements. La **préproduction** permet d’essayer une version du site avec l’API de développement. Le Back et l’Admin ont chacun deux cibles, la DEV et la PROD.
 
-## Mise en place des environnements
+<Tabs>
+<TabItem value="actuel" label="Environnements et tags" default>
 
-| Environnement | Rôle et mise en place |
-| --- | --- |
-| Local | Vue et Express démarrent sur le poste. Docker Compose fournit PostgreSQL |
-| DEV | Premier environnement déployé le 17 novembre 2026. Frontend Vercel, API Docker sur Render, base PostgreSQL dédiée sur Supabase et e-mails de vérification via Resend |
-| Préproduction | Site Front protégé sur Vercel. Il cible la même API et les mêmes données fictives que DEV. La vérification CORS reste bloquée |
-| PROD | Admin dispose de sa propre production et de sa propre base. Les livraisons du Front et du Back métier en production restent simulées |
-| Documentation | Site statique généré par Docusaurus, avec GitHub Pages configuré comme destination de publication |
+Les tags du schéma ouvrent les commandes du dépôt concerné. Une **simulation** laisse le site en ligne inchangé. Une **publication** le met à jour si les contrôles réussissent.
 
-[Installation locale](../getting-started/index.md#démarrer-en-local) · [Relevé du lancement DEV](https://github.com/SabSab93/epolia-front/issues/86#issuecomment-6951182231) · [Environnements Back #65](https://github.com/SabSab93/epolia-back/issues/65)
+<Ecosysteme schema="environnements" titre="Cibles de livraison du Front, du Back, de l’Admin et de la documentation">
 
-## Pourquoi séparer DEV et PROD
+**DEV · Développement**
 
-La recette utilise des données fictives et des accès indépendants. Pour la production, le dossier d’architecture du 15 octobre 2026 a étudié Scaleway à Paris pour associer conteneurs, PostgreSQL managé et réseau privé. Le premier DEV a retenu Vercel, Render et Supabase pour rendre la recette web accessible à l’équipe rapidement.
+[Front](./tags.md?depot=front) · `dev-123-rc0`<br />
+Simulation pour le site de test sur Vercel.
 
-![Figure 2 du DAT montrant la cible Scaleway et les flux entre clients, conteneurs, PostgreSQL, stockage et environnement DEV séparé](/img/schemas/dat-hebergement-2026-10-15.png)
+[Back](./tags.md?depot=back) · `test-annuaire` ou `v1.0.0-rc0`<br />
+Simulation sur Render. L’image Docker peut être publiée.
 
-*Architecture d’hébergement étudiée le 15 octobre 2026. La figure présente une cible de production.*
+[Admin](./tags.md?depot=admin) · `dev-v1.0.2-rc1`<br />
+Publication automatique sur Vercel avec la base Admin DEV.
 
-## Configuration et versions
+**PP · Préproduction**
 
-Chaque environnement fournit au build web l’origine de l’API. Le backend reçoit ses paramètres de base de données, d’origines autorisées et de services externes. Les secrets sont fournis hors Git. [Configuration Front](https://github.com/SabSab93/epolia-front/blob/main/.env.example) · [Configuration Back](https://github.com/SabSab93/epolia-back/blob/main/.env.example)
+[Front](./tags.md?depot=front) · `pp-v0.1.0-rc1`<br />
+Publication automatique sur le site protégé de Vercel. Il utilise l’API DEV sur Render et sa base Supabase. L’Admin n’a pas de site PP.
 
-Chaque application possède son propre cycle de tags. Les workflows de livraison distinguent le plan, son application et la confirmation de production. Le premier DEV reposait sur une publication manuelle du frontend, le redéploiement de `main` par Render et l’application manuelle des migrations. La configuration active des deux services DEV reste à confirmer. [Back #66](https://github.com/SabSab93/epolia-back/issues/66) · [Doc #4](https://github.com/SabSab93/epolia-doc/issues/4)
+**PROD · Production**
 
+[Front](./tags.md?depot=front) · `v0.1.0`<br />
+[Back](./tags.md?depot=back) · `v1.0.0`<br />
+Les deux mises en ligne restent simulées après confirmation.
 
-## Créer un tag et suivre une livraison
+[Admin](./tags.md?depot=admin) · `v1.0.2`<br />
+Publication après accord sur Vercel avec une base distincte.
 
-Chaque dépôt se livre séparément. Identifier le commit testé avec `git status` et `git log -1 --oneline`. Vérifier la version de l’application et choisir la cible dans le [tableau des commandes par dépôt](https://github.com/SabSab93/epolia/blob/main/DEPLOIEMENTS.md). Pour créer un tag local, utiliser `git tag NOM_DU_TAG` sur ce commit. Après accord, `git push origin NOM_DU_TAG` publie uniquement ce tag et déclenche le workflow. Remplacer `NOM_DU_TAG` par le nom choisi dans les deux commandes.
+[Documentation](../conventions/index.md#publication-sur-vercel) · `main`<br />
+Publication prévue sur Vercel en production uniquement, sans tag.
 
-| Application | Préparation et contrôle | Retour arrière |
-| --- | --- | --- |
-| [Back](./livrer-back.md) | Vérifier les migrations et l’API partagée. GitHub peut publier une image. La livraison Render par tag est simulée. | [Exercice sur données fictives](./livrer-back.md#répéter-un-retour-arrière-ciblé) |
-| [Front](./livrer-front.md) | Vérifier les builds, la version et les origines. Seul le tag PP publie le site sur Vercel. | [Vérifier le plan et la cible](./livrer-front.md#revenir-à-la-version-précédente) |
-| [Admin](../architecture/admin.md) | La [livraison Admin](https://github.com/SabSab93/epolia/blob/main/DEPLOIEMENTS.md#livrer-une-version-admin) publie le serveur et le tableau de bord ensemble. La PROD attend une confirmation. | [Préparer le retour en DEV ou PROD](https://github.com/SabSab93/epolia/blob/main/DEPLOIEMENTS.md#préparer-le-rollback) |
+</Ecosysteme>
 
-Dans GitHub Actions, consulter le résultat de **Deployment** pour le tag exact. Une bascule réelle et une publication nécessitent chacune un accord explicite. Pour un exercice, utiliser les simulations décrites dans les guides.
+[Comprendre les noms de tags et les commandes Git](./tags.md)
+
+## API partagée entre DEV et PP
+
+Le Front de préproduction peut rester sur une version pendant que le Back évolue. Si l’API change pendant un essai, recommencez la comparaison avec la nouvelle version.
+
+Au 28 décembre 2026, le navigateur bloquait encore l’accès depuis la préproduction. L’API de test doit autoriser l’adresse du site avant la [vérification des deux environnements](./livrer-back.md#vérifier-lapi-commune-à-dev-et-pp).
+
+Pour un essai sur votre ordinateur, [choisissez l’API locale](../frontend/installation.md) afin de garder les données de l’équipe intactes.
+
+</TabItem>
+
+<TabItem value="initial" label="Projet d’octobre 2026">
+
+## Hypothèse de départ
+
+Le 15 octobre, l’équipe envisageait de regrouper les conteneurs et PostgreSQL dans un réseau privé chez Scaleway, à Paris.
+
+![Projet initial d’hébergement chez Scaleway avec une infrastructure de test séparée](/img/schemas/dat-hebergement-2026-10-15.png)
+
+[Agrandir le schéma](/img/schemas/dat-hebergement-2026-10-15.png)
+
+## Premiers essais hébergés
+
+Le 17 novembre, l’équipe a ouvert la DEV avec Vercel, Render et Supabase. Le Front était publié manuellement et Render suivait la branche `main`. Le [cycle de livraison](./cycle.mdx) retrace l’évolution de cette organisation.
+
+[Annexe sur les environnements et les versions](https://drive.google.com/file/d/1QPbPnfTGKGHaRJtGV29KuhN7IXLWJ2h-/view)
+
+</TabItem>
+</Tabs>

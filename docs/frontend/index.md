@@ -1,18 +1,17 @@
 ---
-title: Frontend et design system
+title: Les écrans du Front
 ---
 
-# Frontend et design system
+# Les écrans d’Epolia
 
-Après la maquette du premier jalon, le projet a structuré une application Vue et TypeScript avec Vite. Vue Router organise la navigation et Pinia porte l’état partagé. Capacitor réutilise le build web dans le conteneur natif. Le projet Android est présent dans le dépôt, et la cible iOS peut être initialisée depuis un Mac avec Xcode. [Utiliser Capacitor](./installation.md#tester-sur-mobile)
+Le Front partage les écrans Vue entre le navigateur et le mobile. Vue Router choisit l’écran à afficher. Pinia conserve les données communes, comme la session.
 
-Le frontend rassemble ses écrans et appels HTTP par domaine. Les composants partagés, les tokens Tailwind et leurs exemples dans Storybook assurent la cohérence de l’interface et facilitent la revue. Les conventions mobiles portent notamment sur la lisibilité, les cibles tactiles, le focus et les zones sûres. [Design system](https://github.com/SabSab93/epolia-front/blob/main/docs/design-system.md) · [Conventions mobiles](https://github.com/SabSab93/epolia-front/blob/main/docs/design-rules.md) · [Arborescence et user flows](../conception/user-flows.mdx)
+Le [design system](../conventions/design.md) rassemble les maquettes, les composants partagés et les règles d’affichage.
 
-## Travailler dans le dépôt
+## Suivre un appel de bout en bout
 
-- [Installer et démarrer](./installation.md)
-- [Comprendre les dossiers et les conventions](./organisation.md)
-- [Compiler le site, vérifier sa version et le livrer](../ci-cd/livrer-front.md)
-- [Créer un tag dans le bon dépôt](../ci-cd/index.md#créer-un-tag-et-suivre-une-livraison)
+Dans le [domaine `auth`](https://github.com/SabSab93/epolia-front/tree/main/src/domains/auth), la vue `LoginView.vue` appelle la fonction `useLoginForm`. Celle-ci confie la gestion de la session à `authStore`. Le fichier `api/authApi.ts` envoie la requête avec le [client HTTP commun](https://github.com/SabSab93/epolia-front/blob/main/src/shared/api/apiClient.ts).
 
-L’inscription est réservée aux personnes majeures. Les étudiants en alternance ou en apprentissage peuvent s’inscrire si leur formation est éligible.
+Vous trouverez le test de la vue dans `src/tests/domains/auth/views/LoginView.spec.ts`.
+
+[Installer le Front](./installation.md) · [Organisation du code](./organisation.md) · [Livrer une version](../ci-cd/livrer-front.md)

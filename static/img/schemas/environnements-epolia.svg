@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1320" viewBox="0 0 1320 1320" role="group" aria-labelledby="titre description">
+<title id="titre">Environnements et tags d’Epolia</title>
+<desc id="description">La préproduction concerne le Front. Elle partage l’API et la base DEV. Seul l’Admin publie réellement en production par tag. Les blocs ouvrent les commandes et les guides.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#253241;font-size:25px;text-anchor:middle}
+.head{font-size:35px;font-weight:700}
+.row{font-size:29px;font-weight:700;text-anchor:start}
+.note{fill:#4c5d6e;font-size:23px}
+.tag{fill:#164f91;font-family:Menlo,Consolas,monospace;font-size:25px;font-weight:600}
+.real{fill:#126347;font-weight:700}
+.sim{fill:#566271;font-weight:700}
+.planned{fill:#8a5010;font-weight:700}
+a{cursor:pointer}
+a:hover rect,a:focus rect{stroke:#1857a1;stroke-width:3;fill:#edf5ff}
+a:hover .tag,a:focus .tag{text-decoration:underline}
+</style>
+<rect width="1320" height="1320" fill="#fff"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#56687c"/></marker></defs>
+<rect x="27" y="22" width="404" height="147" fill="#eef3f8" rx="14" stroke="#eef3f8" stroke-width="1.7"/><text x="229" y="68" class="head">DEV</text><text x="229" y="109" class="">Développement</text><text x="229" y="144" class="note">Tester les changements</text>
+<rect x="458" y="22" width="404" height="147" fill="#eef3f8" rx="14" stroke="#eef3f8" stroke-width="1.7"/><text x="660" y="68" class="head">PP</text><text x="660" y="109" class="">Préproduction</text><text x="660" y="144" class="note">Vérifier le Front protégé</text>
+<rect x="889" y="22" width="404" height="147" fill="#eef3f8" rx="14" stroke="#eef3f8" stroke-width="1.7"/><text x="1091" y="68" class="head">PROD</text><text x="1091" y="109" class="">Production</text><text x="1091" y="144" class="note">Publier la version stable</text>
+<text x="26" y="219" class="row">Front</text>
+<a href="../../docs/ci-cd/tags?depot=front" target="_top" aria-label="Front DEV · voir les commandes"><title>Front DEV · voir les commandes</title><rect x="27" y="240" width="404" height="151" fill="#f6f8fa" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="229" y="283" class="tag">dev-123-rc0</text><text x="229" y="326" class="sim">Simulation</text><text x="229" y="364" class="note">Site DEV sur Vercel</text></a>
+<a href="../../docs/ci-cd/tags?depot=front" target="_top" aria-label="Front PP · voir les commandes"><title>Front PP · voir les commandes</title><rect x="458" y="240" width="404" height="151" fill="#f2faf6" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="660" y="283" class="tag">pp-v0.1.0-rc1</text><text x="660" y="326" class="real">Publication automatique</text><text x="660" y="364" class="note">Vercel · site protégé</text></a>
+<a href="../../docs/ci-cd/tags?depot=front" target="_top" aria-label="Front PROD · voir les commandes"><title>Front PROD · voir les commandes</title><rect x="889" y="240" width="404" height="151" fill="#f6f8fa" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="1091" y="283" class="tag">v0.1.0</text><text x="1091" y="326" class="sim">Simulation</text><text x="1091" y="364" class="note">Confirmation requise</text></a><path d="M229 391L229 455" stroke="#56687c" stroke-width="3"  marker-end="url(#arrow)"/><path d="M660 391L660 455" stroke="#56687c" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow)"/><text x="770" y="430" class="note">Accès bloqué</text>
+<a href="../../docs/ci-cd/livrer-back#vérifier-lapi-commune-à-dev-et-pp" target="_top" aria-label="Vérifier les accès à la même API"><title>Vérifier les accès à la même API</title><rect x="27" y="461" width="835" height="106" fill="#f1f5fa" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="444" y="504" class="">API DEV commune sur Render</text><text x="444" y="541" class="note">Une seule base de test PostgreSQL sur Supabase</text></a>
+<text x="1091" y="505" class="">Aucune donnée de test</text><text x="1091" y="542" class="note">partagée avec la production</text>
+<text x="26" y="622" class="row">Back</text>
+<a href="../../docs/ci-cd/tags?depot=back" target="_top" aria-label="Back DEV · essai ou version candidate"><title>Back DEV · essai ou version candidate</title><rect x="27" y="645" width="404" height="151" fill="#f6f8fa" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="229" y="688" class="tag">test-annuaire</text><text x="229" y="731" class="sim">Simulation sur Render</text><text x="229" y="769" class="note">Ou version v1.0.0-rc0</text></a>
+<rect x="458" y="645" width="404" height="151" fill="#f6f8fa" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="660" y="688" class="note">Aucun tag PP</text><text x="660" y="731" class="sim">API DEV partagée</text><text x="660" y="769" class="note">Pas de second serveur</text>
+<a href="../../docs/ci-cd/tags?depot=back" target="_top" aria-label="Back PROD · voir les commandes"><title>Back PROD · voir les commandes</title><rect x="889" y="645" width="404" height="151" fill="#f6f8fa" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="1091" y="688" class="tag">v1.0.0</text><text x="1091" y="731" class="sim">Simulation sur Render</text><text x="1091" y="769" class="note">Confirmation requise</text></a>
+<text x="660" y="837" class="note">GitHub peut publier une image Docker du Back même si la mise en ligne est simulée.</text>
+<text x="26" y="892" class="row">Admin</text>
+<a href="../../docs/ci-cd/tags?depot=admin" target="_top" aria-label="Admin DEV · voir les commandes"><title>Admin DEV · voir les commandes</title><rect x="27" y="914" width="404" height="151" fill="#f2faf6" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="229" y="957" class="tag">dev-v1.0.2-rc1</text><text x="229" y="1000" class="real">Publication automatique</text><text x="229" y="1038" class="note">Vercel · base Admin DEV</text></a>
+<rect x="458" y="914" width="404" height="151" fill="#f6f8fa" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="660" y="957" class="note">Aucun tag PP</text><text x="660" y="1000" class="sim">Pas de préproduction</text><text x="660" y="1038" class="note">Deux sites indépendants</text>
+<a href="../../docs/ci-cd/tags?depot=admin" target="_top" aria-label="Admin PROD · voir les commandes"><title>Admin PROD · voir les commandes</title><rect x="889" y="914" width="404" height="151" fill="#f2faf6" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="1091" y="957" class="tag">v1.0.2</text><text x="1091" y="1000" class="real">Publication après accord</text><text x="1091" y="1038" class="note">Vercel · base Admin PROD</text></a>
+<text x="26" y="1125" class="row">Documentation</text>
+<a href="../../docs/conventions/#publication-sur-vercel" target="_top" aria-label="Consulter le circuit de publication de la documentation"><title>Consulter le circuit de publication de la documentation</title><rect x="27" y="1146" width="1266" height="137" fill="#f7f9fb" rx="14" stroke="#c4cfda" stroke-width="1.7"/><text x="229" y="1203" class="tag">Branche main</text><text x="229" y="1242" class="note">Sans tag</text><path d="M385 1214L487 1214" stroke="#56687c" stroke-width="3"  marker-end="url(#arrow)"/><text x="660" y="1203" class="">Docusaurus</text><text x="660" y="1242" class="note">Génération du site</text><path d="M832 1214L934 1214" stroke="#56687c" stroke-width="3"  marker-end="url(#arrow)"/><text x="1091" y="1203" class="planned">Vercel · PROD</text><text x="1091" y="1242" class="note">Publication prévue</text></a>
+</svg>

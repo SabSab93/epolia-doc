@@ -1,43 +1,49 @@
 ---
-title: Installer le frontend
-sidebar_label: Installation
+title: Installer le Front
+description: Reliez l’application à votre serveur local et ouvrez Epolia dans le navigateur.
 ---
 
-# Installer le frontend
+# Installer le Front
 
-Utiliser **Node.js 22 à partir de 22.22.2** pour travailler sur le frontend et le backend avec la même version. Le manifeste Front accepte aussi Node.js à partir de 24.15.0. Pour travailler dans le navigateur, npm et une API joignable suffisent. [Manifeste Front](https://github.com/SabSab93/epolia-front/blob/main/package.json)
+Gardez le terminal du [Back](../backend/installation.md) ouvert. Dans un deuxième terminal, utilisez Git, npm et Node.js 22.22.2 pour cette installation.
 
 ## Première installation dans le navigateur
 
-1. Depuis le dossier qui contiendra les dépôts, cloner `epolia-front` si besoin.
+### 1. Récupérez l’application
 
-   ```bash
-   git clone https://github.com/SabSab93/epolia-front.git
-   cd epolia-front
-   ```
+```bash
+git clone https://github.com/SabSab93/epolia-front.git
+cd epolia-front
+npm ci
+cp -n .env.example .env
+```
 
-2. Dans le dépôt, installer les dépendances depuis le fichier de verrouillage et préparer `.env` s’il n’existe pas.
+### 2. Choisissez votre serveur local
 
-   ```bash
-   npm ci
-   cp -n .env.example .env
-   ```
+Le [fichier d’exemple](https://github.com/SabSab93/epolia-front/blob/main/.env.example) pointe vers Render. Si vous gardez ce réglage, vos essais peuvent modifier les données partagées de l’équipe.
 
-3. Dans `.env`, commenter la ligne qui pointe vers Render et retirer le `#` devant celle de l’API locale. Garder une seule ligne `VITE_API_URL` active.
+Dans `.env`, commentez la ligne contenant `onrender.com`. Gardez uniquement cette adresse active pour `VITE_API_URL`.
 
-   ```dotenv
-   VITE_API_URL=http://localhost:3000
-   ```
+```dotenv
+VITE_API_URL=http://localhost:3000
+```
 
-4. [Démarrer le Back](../backend/installation.md) sur le port 3000 puis lancer le Front dans un deuxième terminal.
+### 3. Ouvrez Epolia
 
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-Ouvrir [localhost:5173](http://localhost:5173) ou l’adresse affichée par Vite. Si le port de Vite change, reporter son origine dans `CORS_ORIGIN` et redémarrer l’API.
+Ouvrez [l’application](http://localhost:5173) à l’adresse indiquée par Vite. Si vous changez de serveur par la suite, relancez Vite et reconnectez-vous.
 
-**Données partagées.** Le [fichier d’exemple](https://github.com/SabSab93/epolia-front/blob/main/.env.example) sélectionne par défaut l’API DEV sur Render. Avec ce réglage, Vite relaie les appels `/api/` vers la DEV même sur localhost. Toute modification est partagée. Redémarrer Vite et se reconnecter après un changement de cible. Les variables `VITE_*` sont publiques.
+<details>
+<summary>L’application s’ouvre mais les données ne s’affichent pas</summary>
+
+Vérifiez que le Back fonctionne toujours. Si Vite a choisi un autre port, ajoutez l’adresse complète du Front à `CORS_ORIGIN` dans le fichier `.env` du Back, puis redémarrez le Back.
+
+Les variables qui commencent par `VITE_` sont visibles dans le navigateur. Gardez les mots de passe et les clés privées côté serveur.
+
+</details>
 
 ## Build, tests et Storybook
 
@@ -51,7 +57,7 @@ Ouvrir [localhost:5173](http://localhost:5173) ou l’adresse affichée par Vite
 
 Hors CI et Vercel, un build sans cible explicite exige une URL locale. Les [builds DEV et PP](../ci-cd/livrer-front.md) utilisent l’API de test. Vérifier les règles dans la [configuration Vite](https://github.com/SabSab93/epolia-front/blob/main/vite.config.ts).
 
-`npm run build-storybook` compile les exemples statiques. `npm run format` réécrit les fichiers avec Prettier. Avant un commit, Husky lance lint-staged sur les fichiers préparés. Les tests et builds complets restent séparés.
+`npm run build-storybook` compile les exemples statiques. [Toutes les commandes du Front](https://github.com/SabSab93/epolia-front/blob/main/package.json)
 
 ## Tester sur mobile
 

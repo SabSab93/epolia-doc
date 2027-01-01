@@ -1,26 +1,63 @@
 ---
-title: Dossier technique
+title: Installation et démarrage d’Epolia
+sidebar_label: Démarrage local
+hide_table_of_contents: true
+description: Installez Epolia sur votre ordinateur ou relancez une installation existante.
 ---
 
-# Dossier technique Epolia
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-Epolia est un projet d’application mobile de mise en relation entre particuliers et étudiants pour des services de proximité. Ce dossier reprend le déroulé des deux premiers jalons, depuis la définition du périmètre jusqu’à l’organisation du développement et à la préparation de la livraison.
+# Installation et démarrage d’Epolia
 
-1. [Conception](../conception/index.md) · spécifications et MoSCoW, arborescence, cas d’usage, user flows et diagrammes de séquence.
-2. [Architecture technique](../architecture/index.md) · choix du mobile, stack, séparation des dépôts, modèle de données et API.
-3. [Gestion de projet](../gestion-projet/index.md) · gouvernance, planification, backlog, suivi et validation.
-4. [Livraison](../ci-cd/index.md) · environnements, cycle GitHub, préproduction, production et recette.
-
-Les visuels des jalons sont datés dans leurs rubriques. Le [dossier des sources](../architecture/sources.md) rassemble leurs originaux et les annexes.
+Ouvrez deux terminaux. Le premier sert à lancer le serveur et sa base, le second à ouvrir l’application.
 
 ## Démarrer en local
 
-Pour une première installation, commencer par [le backend et sa base](../backend/installation.md), puis [le frontend](../frontend/installation.md). Les guides partagent Node.js 22 à partir de 22.22.2 et npm. Docker Desktop avec Compose fournit PostgreSQL.
+<Tabs>
+<TabItem value="installation" label="Première installation" default>
 
-Au quotidien, ouvrir Docker Desktop et démarrer le service `postgres` s’il est arrêté. Vérifier que la seule ligne active pour `VITE_API_URL` dans le fichier `.env` du Front est `VITE_API_URL=http://localhost:3000`. Le fichier d’exemple utilise la DEV partagée par défaut.
+### 1. Installez le Back
 
-Lancer `npm run dev` dans le Back, puis la même commande dans le Front depuis un deuxième terminal. Vérifier [la santé de l’API](http://localhost:3000/api/health) et ouvrir [l’application](http://localhost:5173).
+Commencez par [installer le Back et sa base de données](../backend/installation.md). Une fois le serveur lancé, [vérifiez qu’il répond](http://localhost:3000/api/health). Si vous voyez `ok`, laissez ce terminal ouvert.
 
-Pour démarrer [Epolia Admin](../architecture/admin.md), utiliser Node.js 24 et Docker Desktop. L’Admin se lance indépendamment du Front.
+### 2. Installez le Front
 
-Pour lire Docusaurus en local, lancer `npm ci` puis `npm start -- --port 3002` dans le dépôt Doc. [Installation et architecture · Doc #2](https://github.com/SabSab93/epolia-doc/issues/2)
+Ouvrez un deuxième terminal et suivez le [guide d’installation du Front](../frontend/installation.md). Vous pourrez ensuite [ouvrir Epolia dans votre navigateur](http://localhost:5173).
+
+</TabItem>
+<TabItem value="relancer" label="Déjà installé">
+
+### 1. Relancez le Back
+
+Ouvrez Docker Desktop. Dans un terminal, placez-vous dans le dossier `epolia-back` et lancez ces deux commandes.
+
+```bash
+docker compose up -d --wait postgres
+npm run dev
+```
+
+Quand [le serveur répond](http://localhost:3000/api/health), laissez ce terminal ouvert.
+
+### 2. Relancez le Front
+
+Ouvrez un deuxième terminal dans `epolia-front`. Vérifiez que le fichier `.env` contient une seule ligne active pour l’adresse de l’API.
+
+```dotenv
+VITE_API_URL=http://localhost:3000
+```
+
+Une adresse en `onrender.com` utilise la base partagée. [Choisir le serveur local](../frontend/installation.md).
+
+Lancez l’application.
+
+```bash
+npm run dev
+```
+
+Ouvrez [Epolia](http://localhost:5173) ou utilisez l’adresse indiquée dans le terminal.
+
+</TabItem>
+</Tabs>
+
+L’équipe peut aussi [lancer l’Admin](../architecture/admin.md) séparément.
