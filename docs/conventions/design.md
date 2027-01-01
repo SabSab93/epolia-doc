@@ -9,9 +9,12 @@ La [maquette Epolia dans Figma](https://www.figma.com/design/eyj94mkOokgiXaWWgGB
 <details>
 <summary>Écrans Figma du parcours étudiant</summary>
 
-[Création du compte](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8258) · [Identité](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8318) · [Études](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8378)
-
-[Compétences et services](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8495) · [Tarifs et disponibilités](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8598) · [Profil en vérification](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8802)
+1. [Création du compte](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8258)
+2. [Identité](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8318)
+3. [Études](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8378)
+4. [Compétences et services](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8495)
+5. [Tarifs et disponibilités](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8598)
+6. [Profil en vérification](https://www.figma.com/design/eyj94mkOokgiXaWWgGBc5K/EPOLIA?node-id=114-8802)
 
 Ces écrans correspondent à la proposition de conception. Leur ordre peut différer du [parcours actuel](../fonctionnalites/etudiant.md).
 
@@ -33,4 +36,6 @@ Testez le clavier, le focus visible et le lien entre chaque champ, son libellé 
 
 Le Front prévoit des zones tactiles d’au moins 48 × 48 pixels CSS et un contraste minimal de 4,5 pour 1 pour le texte courant. Un changement d’état doit rester compréhensible sans distinguer les couleurs.
 
-[Composants du Front](https://github.com/SabSab93/epolia-front/blob/main/docs/design-system.md) · [Règles mobiles](https://github.com/SabSab93/epolia-front/blob/main/docs/design-rules.md) · [Styles du tableau de bord Admin](https://github.com/SabSab93/epolia/blob/main/dashboard/docs/design-system.md)
+[Composants du Front](https://github.com/SabSab93/epolia-front/blob/main/docs/design-system.md)<br />
+[Règles mobiles](https://github.com/SabSab93/epolia-front/blob/main/docs/design-rules.md)<br />
+[Styles du tableau de bord Admin](https://github.com/SabSab93/epolia/blob/main/dashboard/docs/design-system.md)

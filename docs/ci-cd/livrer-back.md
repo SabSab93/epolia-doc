@@ -46,7 +46,8 @@ Le test consulte la santé de l’API, le catalogue et l’annuaire. Il vérifie
 
 ```sh
 node_modules/.bin/ts-node tests/smoke/shared-api.ts dev
-node_modules/.bin/ts-node tests/smoke/shared-api.ts pp https://epolia-pp.vercel.app
+node_modules/.bin/ts-node tests/smoke/shared-api.ts pp \
+  https://epolia-pp.vercel.app
 ```
 
 Relevez la version du Back avant et après l’essai sur les deux sites. Si elle change, recommencez la comparaison. Une réponse de santé ne suffit pas à identifier la version ni la base utilisées.
@@ -55,7 +56,9 @@ Relevez la version du Back avant et après l’essai sur les deux sites. Si elle
 
 Après les [contrôles de livraison](./cycle.mdx), le [workflow du Back](https://github.com/SabSab93/epolia-back/blob/main/.github/workflows/release-tag.yml) publie ou réutilise une image dans GitHub Container Registry. Conservez sa référence complète avec l’empreinte `sha256` indiquée par GitHub Actions.
 
-Le déploiement par tag reste simulé. Avant toute activation, confirmez comment Render récupère la version et si une fusion sur `main` déclenche encore une mise en ligne. [Choisir le tag du Back](./tags.md).
+Le déploiement par tag reste simulé. Avant toute activation, confirmez comment Render récupère la version et si une fusion sur `main` déclenche encore une mise en ligne.
+
+[Choisir le tag du Back](./tags.md?depot=back)
 
 <details>
 <summary>Simuler une livraison sans publier d’image</summary>
@@ -83,7 +86,7 @@ node scripts/simulate-pp-check.mjs Admin 0.2.0
 
 ## Répéter un retour arrière ciblé
 
-Vérifiez que les clients et le schéma restent compatibles avec l’ancienne image. Un [retour à la version précédente](./cycle.mdx#retour-à-la-version-précédente) n’annule aucune migration.
+Vérifiez que les clients et le schéma restent compatibles avec l’ancienne image. Un [retour à la version précédente](./workflows/rollback.md) n’annule aucune migration.
 
 <details>
 <summary>Exercice local avec des versions fictives</summary>

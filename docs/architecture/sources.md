@@ -12,7 +12,14 @@ Les annexes conservent les choix de chaque jalon. Certaines nécessitent un acc�
 
 La [première annexe technique](https://drive.google.com/drive/folders/1pyz4sWEUDSv8n0T5PGv73uckFFygwaRJ) regroupe les spécifications, les cas d’usage, les technologies envisagées, le modèle de données et les diagrammes de séquence.
 
-Le [tableau Miro](https://miro.com/app/board/uXjVGnEls5k=/) présente les parcours et les schémas de conception. L’[export Miro intégral](/img/schemas/miro-export-2026-11-28.pdf) contient 17 pages. Le cas d’usage se trouve en page 1, la cartographie en pages 2 à 9, les schémas de livraison en pages 10 à 12 et les parcours des utilisateurs en pages 13 à 17.
+Les schémas du [tableau Miro](https://miro.com/app/board/uXjVGnEls5k=/) sont aussi disponibles dans l’[export PDF](/img/schemas/miro-export-2026-11-28.pdf).
+
+| Pages | Contenu |
+| --- | --- |
+| 1 | Cas d’usage |
+| 2 à 9 | Cartographie des besoins |
+| 10 à 12 | Schémas de livraison |
+| 13 à 17 | Parcours des utilisateurs |
 
 Le [parcours de l’étudiant](/img/schemas/sequence-etudiant-jalon-1.pdf) figure dans les [annexes du rapport sur Drive](https://drive.google.com/file/d/1sERdb3Wyzr3sEIevl7t0XcLpxszYrw3H/view).
 
@@ -22,10 +29,12 @@ Consultez le [premier schéma technique](/img/schemas/stack-jalon-1.png) et sa [
 
 Le [dossier du deuxième jalon](https://drive.google.com/drive/folders/19Ys36eMBqtMq9BkQvAcYNvXLSxdBhbG6) rassemble la cartographie, le cycle de livraison et les essais.
 
-[Matrice RACI](../gestion-projet/index.md) · [Gantt, PERT et feuille de route](../gestion-projet/planification.mdx)
+[Matrice RACI](../gestion-projet/index.md)<br />
+[Gantt, PERT et feuille de route](../gestion-projet/planification.mdx)
 
-[Évolution des environnements](../ci-cd/index.md) · [Schémas de livraison](../ci-cd/cycle.mdx)
+[Évolution des environnements](../ci-cd/index.md)<br />
+[Schémas de livraison](../ci-cd/cycle.mdx)
 
 ## Sources à compléter
 
-Il nous reste à retrouver l’export final du modèle logique de données et le document qui explique le choix de Vue et Capacitor après l’étude d’Expo. En attendant les liens directs vers les schémas Miro, utilisez l’export complet.
+Le [modèle actuel du profil étudiant](../database/index.md) est issu du schéma Prisma. Il nous reste à retrouver l’export final du modèle logique de données et le document qui explique le choix de Vue et Capacitor après l’étude d’Expo. En attendant les liens directs vers les schémas Miro, utilisez l’export complet.

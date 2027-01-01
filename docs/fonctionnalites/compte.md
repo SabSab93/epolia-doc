@@ -12,7 +12,7 @@ L’inscription est réservée aux personnes majeures. La date de naissance est 
 2. Elle renseigne son identité, sa date de naissance, son adresse e-mail et son mot de passe, puis accepte les conditions d’utilisation.
 3. Elle confirme son adresse avec le code reçu par e-mail.
 
-Une erreur dans l’adresse peut être corrigée avant sa confirmation. Le compte et les brouillons sont conservés. Les anciens codes ne sont plus valables.
+Avant la confirmation, la personne peut corriger son adresse sans perdre son compte ni ses brouillons. Les anciens codes expirent.
 
 ## Deux profils sur un compte
 

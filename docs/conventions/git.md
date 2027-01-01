@@ -1,19 +1,19 @@
 ---
-title: Git et collaboration
+title: Branches, commits et pull requests
 ---
 
-# Git et collaboration
+# Branches, commits et pull requests
 
 ## Branches et commits
 
-Créez la branche depuis la rubrique **Development** de l’issue si possible, à partir de `main` à jour. Son nom suit le format `type/numéro-description-en-anglais`. Utilisez des minuscules, des chiffres et des tirets.
+Nommez la branche en anglais, au format `type/numéro-description`. Utilisez des minuscules, des chiffres et des tirets.
 
 | Exemple | Nom |
 | --- | --- |
 | Branche | `fix/123-prevent-duplicate-requests` |
 | Commit | `fix(services): prevent duplicate requests` |
 
-Le numéro de l’exemple est fictif. Chaque commit décrit une seule modification. Le domaine entre parenthèses est facultatif.
+Le numéro est fictif. Dans le commit, le domaine entre parenthèses est facultatif.
 
 ## Choisir le type
 
@@ -34,7 +34,8 @@ Le Back utilise [Commitlint](https://github.com/SabSab93/epolia-back/blob/main/c
 
 1. Vérifiez le dépôt et le numéro de chaque issue. Ouvrez la pull request vers `main` et expliquez le changement, les tests et les vérifications restantes.
 2. Dès la création, inscrivez `Closes #<numéro>` pour une livraison complète ou `Refs #<numéro>` pour un travail partiel. Pour une issue d’un autre dépôt, précisez le propriétaire et le dépôt, par exemple `Refs propriétaire/dépôt#<numéro>`.
-3. Vérifiez que la branche et la pull request sont accessibles depuis l’issue. Répondez aux remarques et vérifiez les [contrôles du dernier commit](../ci-cd/cycle.mdx#contrôles-mis-en-place).
-4. Après fusion, indiquez les essais encore nécessaires sur le [tableau de suivi](../gestion-projet/suivi.md#lire-une-carte-github).
+3. Depuis l’issue, vérifiez que la pull request et la branche sont accessibles. Si la branche existe déjà et que son lien manque, ajoutez-le au ticket.
 
-[Modèle de pull request du Back](https://github.com/SabSab93/epolia-back/blob/main/.github/PULL_REQUEST_TEMPLATE.md) · [Créer et pousser un tag](../ci-cd/tags.md)
+[Modèle de pull request du Back](https://github.com/SabSab93/epolia-back/blob/main/.github/PULL_REQUEST_TEMPLATE.md)
+
+Les [règles Git de l’équipe](../gestion-projet/git.md) précisent comment créer la branche, gérer un conflit et préparer la fusion.

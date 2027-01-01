@@ -10,7 +10,7 @@ const chapters = [
   ['Conception', 'Retrouver les parcours et les premières maquettes.', 'conception'],
   ['Architecture', 'Comprendre comment les applications communiquent.', 'architecture'],
   ['Conventions', 'Retrouver les règles de code, de design et de contribution.', 'conventions'],
-  ['Travail en équipe', 'Connaître les rôles de chacun et suivre un sprint.', 'gestion-projet'],
+  ['Travail en équipe', 'Découvrir l’équipe, ses règles Git et le suivi des sprints.', 'gestion-projet'],
   ['Livraison', 'Comparer les environnements et publier une version.', 'ci-cd'],
 ];
 
@@ -27,8 +27,10 @@ export default function Home(): ReactNode {
           <Link to="/docs/fonctionnalites">Découvrir Epolia</Link>
           <Link to="/docs/architecture/stack">Schémas techniques</Link>
           <Link to="/docs/conventions">Conventions</Link>
+          <Link to="/docs/gestion-projet/git">Règles Git</Link>
           <Link to="/docs/ci-cd">Environnements</Link>
           <Link to="/docs/ci-cd/tags">Tags Git</Link>
+          <Link to="/docs/ci-cd/workflows">Workflows GitHub</Link>
         </div>
         <nav aria-label="Sommaire">
           <Heading as="h2">Sommaire</Heading>

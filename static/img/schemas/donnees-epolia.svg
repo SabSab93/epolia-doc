@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" lang="fr" aria-labelledby="titre description">
+  <title id="titre">Du compte privé à l’identité publique</title>
+  <desc id="description">Les flèches relient chaque entité à ses données associées. Un profil étudiant peut regrouper plusieurs formations, justificatifs, prestations et créneaux. L’identité publiée dépend du profil étudiant et du profil privé.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#46617e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 24px system-ui, sans-serif; fill: #25364a; text-anchor: middle; }
+    .title { font-size: 30px; font-weight: 650; }
+    .note { fill: #435668; }
+    .link { stroke: #46617e; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    .entity { fill: #f7f9fc; stroke: #b8c6d6; stroke-width: 2; }
+    .key { fill: #eef5ff; stroke: #6083ac; }
+    .model { font-size: 24px; fill: #1857a1; text-decoration: underline; }
+    a:hover rect, a:focus rect { fill: #e4efff; stroke: #1857a1; stroke-width: 4; }
+    .count { font-size: 23px; fill: #435668; }
+  </style>
+  <rect width="1200" height="800" fill="#fff"/>
+  <g class="link">
+    <path d="M430 120 H368"/>
+    <path d="M770 120 H832"/>
+    <path d="M600 202 V304"/>
+    <path d="M1006 202 V304"/>
+    <path d="M430 390 H368"/>
+    <path d="M770 390 H832"/>
+    <path d="M490 472 V522 H194 V568"/>
+    <path d="M600 472 V568"/>
+    <path d="M710 472 V522 H1006 V568"/>
+    <path d="M836 654 H774"/>
+  </g>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L105" target="_blank" rel="noopener noreferrer" aria-label="Compte, modèle User sur GitHub">
+    <g transform="translate(430 38)">
+      <rect class="entity key" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Compte</text>
+      <text x="170" y="90" class="model">User</text>
+      <text x="170" y="132" class="count">Accès et connexion</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L211" target="_blank" rel="noopener noreferrer" aria-label="Identité privée, modèle UserProfile sur GitHub">
+    <g transform="translate(836 38)">
+      <rect class="entity" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Identité privée</text>
+      <text x="170" y="90" class="model">UserProfile</text>
+      <text x="170" y="132" class="count">Un profil au maximum</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L336" target="_blank" rel="noopener noreferrer" aria-label="Identité publiée, modèle StudentPublicIdentity sur GitHub">
+    <g transform="translate(836 308)">
+      <rect class="entity key" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Identité publiée</text>
+      <text x="170" y="90" class="model">StudentPublicIdentity</text>
+      <text x="170" y="132" class="count">Une fois confirmée</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L182" target="_blank" rel="noopener noreferrer" aria-label="Rôles, modèle UserRoleAssignment sur GitHub">
+    <g transform="translate(24 38)">
+      <rect class="entity" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Rôles</text>
+      <text x="170" y="90" class="model">UserRoleAssignment</text>
+      <text x="170" y="132" class="count">Un par rôle attribué</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L303" target="_blank" rel="noopener noreferrer" aria-label="Profil étudiant, modèle StudentProfile sur GitHub">
+    <g transform="translate(430 308)">
+      <rect class="entity key" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Profil étudiant</text>
+      <text x="170" y="90" class="model">StudentProfile</text>
+      <text x="170" y="132" class="count">Un au maximum</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L499" target="_blank" rel="noopener noreferrer" aria-label="Créneaux privés, modèle StudentAvailability sur GitHub">
+    <g transform="translate(24 308)">
+      <rect class="entity" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Créneaux privés</text>
+      <text x="170" y="90" class="model">StudentAvailability</text>
+      <text x="170" y="132" class="count">Plusieurs possibles</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L971" target="_blank" rel="noopener noreferrer" aria-label="Prestations, modèle StudentServiceChoice sur GitHub">
+    <g transform="translate(24 572)">
+      <rect class="entity" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Prestations</text>
+      <text x="170" y="90" class="model">StudentServiceChoice</text>
+      <text x="170" y="132" class="count">Un choix par service</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L736" target="_blank" rel="noopener noreferrer" aria-label="Justificatifs, modèle StudentVerification sur GitHub">
+    <g transform="translate(430 572)">
+      <rect class="entity" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Justificatifs</text>
+      <text x="170" y="90" class="model">StudentVerification</text>
+      <text x="170" y="132" class="count">Plusieurs dépôts possibles</text>
+    </g>
+  </a>
+  <a href="https://github.com/SabSab93/epolia-back/blob/3ba6282f8c3ebd99e222a9e3529c29e180cc3758/prisma/schema.prisma#L438" target="_blank" rel="noopener noreferrer" aria-label="Formations, modèle StudentEducation sur GitHub">
+    <g transform="translate(836 572)">
+      <rect class="entity" width="340" height="164" rx="14"/>
+      <text x="170" y="46" class="title">Formations</text>
+      <text x="170" y="90" class="model">StudentEducation</text>
+      <text x="170" y="132" class="count">Plusieurs possibles</text>
+    </g>
+  </a>
+  <text x="600" y="779" class="note">Chaque nom de modèle ouvre sa définition dans le schéma Prisma du Back.</text>
+</svg>

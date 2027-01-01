@@ -55,12 +55,23 @@ Les variables qui commencent par `VITE_` sont visibles dans le navigateur. Garde
 | `npm run storybook` | Ouvrir les exemples de composants sur [localhost:6006](http://localhost:6006) |
 | `VITE_API_URL=http://localhost:3000 npm run build` | Vérifier les types et produire le build web dans `dist/` |
 
-Hors CI et Vercel, un build sans cible explicite exige une URL locale. Les [builds DEV et PP](../ci-cd/livrer-front.md) utilisent l’API de test. Vérifier les règles dans la [configuration Vite](https://github.com/SabSab93/epolia-front/blob/main/vite.config.ts).
+Hors CI et Vercel, un build sans cible explicite exige une URL locale. Les [builds DEV et PP](../ci-cd/livrer-front.md) utilisent l’API de test. Consultez la [configuration Vite](https://github.com/SabSab93/epolia-front/blob/main/vite.config.ts).
 
 `npm run build-storybook` compile les exemples statiques. [Toutes les commandes du Front](https://github.com/SabSab93/epolia-front/blob/main/package.json)
 
 ## Tester sur mobile
 
-Sur un réseau privé de confiance, `npm run dev:lan` rend le serveur web accessible depuis les autres appareils. L’arrêter après l’essai. Sur le téléphone, `localhost` désigne le téléphone. Pour un essai avec l’API de test en HTTPS, suivre la [procédure de synchronisation DEV](../ci-cd/livrer-front.md#sites-dev-et-pp).
+Sur un réseau privé de confiance, lancez `npm run dev:lan` pour ouvrir le site depuis un téléphone. Arrêtez le serveur après l’essai.
 
-Pour compiler et synchroniser le projet avec l’API locale, utiliser `VITE_API_URL=http://localhost:3000 npm run cap:sync`. Capacitor reprend le contenu de `dist/`. Le projet Android existe déjà. L’ouvrir avec `npm run cap:open:android`. Pour la première création de la cible iOS, installer Xcode et CocoaPods sur Mac puis exécuter `npx cap add ios`. Après synchronisation, utiliser `npm run cap:open:ios`.
+**Sur le téléphone, `localhost` désigne le téléphone.** Pour utiliser l’API de test en HTTPS, suivez la [procédure de synchronisation DEV](../ci-cd/livrer-front.md#sites-dev-et-pp).
+
+<details>
+<summary>Ouvrir le projet mobile avec Capacitor</summary>
+
+Sur votre poste, `VITE_API_URL=http://localhost:3000 npm run cap:sync` compile l’application avec l’adresse locale et copie le contenu de `dist/` dans les projets natifs.
+
+**Android** dispose déjà d’un projet. Ouvrez-le avec `npm run cap:open:android`.
+
+**iOS** nécessite Xcode et CocoaPods sur Mac. Créez la cible une seule fois avec `npx cap add ios`. Après synchronisation, ouvrez le projet avec `npm run cap:open:ios`.
+
+</details>

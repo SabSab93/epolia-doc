@@ -1,0 +1,94 @@
+---
+title: Quality Check
+hide_table_of_contents: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Quality Check
+
+Ces contrôles repèrent les erreurs de code, les tests en échec et les problèmes de compilation avant la fusion.
+
+## Déclenchement
+
+GitHub vérifie chaque pull request à son ouverture, à sa réouverture et à chaque nouveau commit. Le Back vérifie les demandes vers `main`. Le Front et l’Admin vérifient toutes les branches de destination.
+
+Les trois dépôts relancent les contrôles à chaque envoi sur `main` et lors d’une [livraison par tag](./deployment.md).
+
+## Lire le résultat
+
+Dans la pull request, ouvrez **Checks** sur le dernier commit. Dans **Actions**, choisissez **Quality Check** pour voir toutes les tâches.
+
+[![Contrôles du Back. Les vérifications du code, du catalogue sur PostgreSQL et de ClamAV dans Docker ont réussi.](/img/github/controles.jpg)Agrandir les résultats des contrôles](/img/github/controles.jpg)
+
+Ici, le Back a passé les trois contrôles. La [règle de fusion](../cycle.mdx#contrôles-mis-en-place) précise lequel GitHub exige pour intégrer le changement.
+
+## Corriger une erreur
+
+Ouvrez la première étape en échec. Par exemple, si **Check TypeScript types** indique `TS2322`, repérez le fichier et la ligne. Lancez `npm run typecheck` en local, corrigez le type puis envoyez la correction sur la même branche.
+
+<details>
+<summary>Reproduire les contrôles en local</summary>
+
+Choisissez le dépôt après son [installation](../../getting-started/index.md). Les commandes se lancent à sa racine.
+
+<Tabs>
+<TabItem value="back" label="Back">
+
+Sous Node.js 22, lancez les vérifications du Back avant la simulation de livraison.
+
+```bash
+npm ci
+npm audit --omit=dev --audit-level=high
+npm run prisma:generate
+npm run typecheck
+npm run lint
+npm run test
+node --test monitoring/*.test.mjs
+node --test tests/ci/*rollback.test.mjs
+npm run build
+```
+
+L’audit bloque les dépendances qui présentent une faille grave ou critique. La génération du client Prisma laisse la base intacte.
+
+Deux tâches vérifient aussi les [migrations](../livrer-back.md#vérifier-les-migrations) et le catalogue sur PostgreSQL 14, puis l’antivirus dans Docker. Sans base dédiée, laissez `CATALOG_TEST_DATABASE_URL` vide pour ignorer les tests du catalogue.
+
+</TabItem>
+<TabItem value="front" label="Front">
+
+Sous Node.js 22, GitHub vérifie les versions web et Android, les types, le lint et les tests Vitest. Il compile les sites DEV et PP, simule une livraison sur la PR et compile Storybook.
+
+[Commandes de test et de compilation](../../frontend/installation.md#build-tests-et-storybook)
+
+[Comparer les versions et les deux sites](../livrer-front.md)
+
+</TabItem>
+<TabItem value="admin" label="Admin">
+
+Sous Node.js 24, GitHub simule les livraisons, vérifie le serveur avec PostgreSQL 14, puis teste et compile le tableau de bord. Storybook est compilé hors livraison par tag.
+
+[Commandes du serveur et du tableau de bord](../../architecture/admin.md#organisation-du-code)
+
+</TabItem>
+<TabItem value="doc" label="Doc">
+
+Lancez les [contrôles de la documentation](../../conventions/index.md#modifier-la-documentation) puis ouvrez le site compilé pour vérifier les liens et les schémas.
+
+</TabItem>
+</Tabs>
+</details>
+
+<details>
+<summary>La compilation du Front échoue sur la cible</summary>
+
+En intégration continue, Vite attend une cible. Si le message `EPOLIA_WEB_TARGET must be dev or pp.` apparaît, utilisez les [commandes DEV ou PP](../livrer-front.md#sites-dev-et-pp).
+
+</details>
+
+<details>
+<summary>Une variable manque sur GitHub</summary>
+
+Dans **Settings**, ouvrez **Secrets and variables** puis **Actions**. Pour une valeur propre à une cible, ouvrez **Environments**. Vérifiez le nom de la variable. Gardez les valeurs privées hors du code, des journaux et des variables `VITE_`.
+
+</details>

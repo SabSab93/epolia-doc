@@ -1,13 +1,33 @@
 ---
 title: Diagrammes de séquence
+hide_table_of_contents: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import Ecosysteme from '@site/src/components/Ecosysteme';
 
 # Diagrammes de séquence
 
-Ces séquences du printemps 2026 décrivent les échanges envisagés entre les utilisateurs et les services. Les [fonctionnalités actuelles](../fonctionnalites/index.md) permettent de repérer les étapes déjà disponibles.
+L’Admin valide le justificatif de formation. L’étudiant choisit ensuite quand rendre sa fiche visible.
+
+<Ecosysteme schema="publication" titre="Échanges entre le Front, le Back et l’Admin, de l’inscription à la recherche publique">
+
+1. **Inscription**<br />L’étudiant crée son compte et confirme son adresse avec le code reçu.
+2. **Brouillon**<br />Le Front enregistre la présentation et la formation sur le Back.
+3. **Reprise**<br />À la connexion suivante, le Front récupère le profil et les éléments manquants.
+4. **Validation**<br />L’étudiant dépose sa pièce. L’Admin transmet la décision au Back pour la formation concernée.
+5. **Publication**<br />Après le choix des prestations et des tarifs, l’étudiant confirme l’identité proposée par le Back.
+6. **Recherche**<br />Un visiteur recherche une prestation. Le Back vérifie les conditions de visibilité et renvoie les fiches éligibles.
+
+</Ecosysteme>
+
+[Requêtes et exemple de réponse](../api/index.md#du-brouillon-à-lannuaire)<br />
+[Modèle de données](../database/index.md)
+
+## Conception initiale
+
+Ces séquences du printemps 2026 décrivent les échanges envisagés jusqu’à la fin d’une mission. Les [fonctionnalités actuelles](../fonctionnalites/index.md) précisent les étapes disponibles.
 
 <Tabs>
 <TabItem value="inscription" label="Inscription et connexion">
@@ -21,7 +41,7 @@ Vous pouvez [agrandir le schéma](/img/schemas/sequence-inscription-jalon-1.png)
 </TabItem>
 <TabItem value="particulier" label="Parcours particulier">
 
-Ce schéma va jusqu’à la fin de la mission. La version actuelle permet de [consulter une fiche](../fonctionnalites/annuaire.md) avant la mise en place de la messagerie.
+La version actuelle permet de [consulter une fiche](../fonctionnalites/annuaire.md) avant la mise en place de la messagerie.
 
 ![Séquence du parcours particulier du jalon 1](/img/schemas/sequence-particulier-jalon-1.png)
 

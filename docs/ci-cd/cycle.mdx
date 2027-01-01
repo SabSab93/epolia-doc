@@ -1,5 +1,6 @@
 ---
 title: Cycle de livraison
+hide_table_of_contents: true
 ---
 
 import Tabs from '@theme/Tabs';
@@ -7,38 +8,67 @@ import TabItem from '@theme/TabItem';
 
 # Cycle de livraison
 
-L’équipe propose ses changements dans une [pull request](../conventions/git.md) vers `main`. Une fois les contrôles terminés, l’équipe choisit le commit à livrer et [crée un tag](./tags.md) dans le dépôt du Front, du Back ou de l’Admin. La [documentation](../conventions/index.md#publication-sur-vercel) suit un circuit séparé.
+Une pull request permet de relire et de tester le code avant de l’intégrer à `main`. La publication d’une version se fait ensuite avec un [tag Git](./tags.md).
+
+<ol className="delivery-flow" aria-label="De la branche à la fusion">
+  <li><strong>Branche</strong><span>Isoler le travail</span></li>
+  <li><strong>Pull request</strong><span>Proposer la fusion</span></li>
+  <li><a href="#contrôles-mis-en-place">Contrôles</a><span>Tester le code</span></li>
+  <li><a href="#revue-et-fusion">Revue</a><span>Vérifier ensemble</span></li>
+  <li><strong>Fusion</strong><span>Intégrer à <code>main</code></span></li>
+</ol>
+
+Le [guide Git de l’équipe](../gestion-projet/git.md) explique comment préparer sa branche et résoudre les conflits.
 
 ## Contrôles mis en place
 
-| Dépôt | Contrôles |
+Dans la pull request, ouvrez **Checks** et vérifiez le résultat de [Quality Check](./workflows/quality-check.mdx) pour le dernier commit.
+
+| Dépôt | Contrôle exigé par GitHub pour fusionner sur `main` |
 | --- | --- |
-| [Front](https://github.com/SabSab93/epolia-front/blob/main/.github/workflows/ci.yml) | Installation des dépendances, typage, lint, Vitest, build de l’application et de Storybook |
-| [Back](https://github.com/SabSab93/epolia-back/blob/main/.github/workflows/ci.yml) | Installation, audit des dépendances de production, génération Prisma, lint, Jest, build et test d’intégration PostgreSQL |
-| [Admin](https://github.com/SabSab93/epolia/blob/main/.github/workflows/ci.yml) | Vérification du serveur et de la base, tests du tableau de bord, compilation et Storybook |
-| Doc | Vérification TypeScript et compilation locale de Docusaurus |
+| [Front](https://github.com/SabSab93/epolia-front/blob/main/.github/workflows/ci.yml) | `quality` |
+| [Back](https://github.com/SabSab93/epolia-back/blob/main/.github/workflows/ci.yml) | `Install, lint, test and build` |
+| [Admin](https://github.com/SabSab93/epolia/blob/main/.github/workflows/ci.yml) | Aucun. Le job `quality` s’exécute à titre de contrôle. |
+| [Documentation](../conventions/index.md) | Aucun. L’équipe vérifie le site en local. |
+
+## Revue et fusion
+
+Demandez une relecture. Dans **Files changed**, répondez aux remarques et faites vérifier les corrections avant de résoudre les conversations.
+
+Sur le [Front](https://github.com/SabSab93/epolia-front/rules/25337794) et le [Back](https://github.com/SabSab93/epolia-back/rules/18201687), GitHub attend la réussite du contrôle obligatoire et la résolution de toutes les conversations avant la fusion.
+
+<details>
+<summary>Le contrôle a réussi mais la fusion reste bloquée</summary>
+
+Comparez le nom affiché dans **Checks** à celui de la règle `project-main`. Si le Front renomme `quality` en `web-quality`, GitHub peut continuer à attendre `quality`. Faites aligner le nom du contrôle et celui de la règle.
+
+</details>
+
+<details>
+<summary>Protection de la branche principale</summary>
+
+Sur le Front et le Back, `project-main` impose une pull request et interdit la suppression de `main` et les envois forcés. La règle ne fixe aucun nombre minimal d’approbations générales. L’accord du responsable s’applique si `CODEOWNERS` le désigne. Les deux dépôts n’ont pas ce fichier.
+
+Au 1er janvier 2027, l’Admin et la documentation n’ont pas de protection active sur `main`.
+
+</details>
+
+## Après la fusion
+
+Sur le Front, le Back et l’Admin, suivez la version dans [Deployment](./workflows/deployment.md). Le [guide des workflows GitHub](./workflows/index.md) détaille les autres tâches automatiques. La [documentation](../conventions/index.md#publication-sur-vercel) suit son propre circuit sur Vercel.
 
 ## Retour à la version précédente
 
-**Le retour est réel pour l’Admin DEV et PROD et pour le Front en préproduction.** Les autres cibles restent simulées. Pour un exercice sans bascule, utilisez **Rollback Test**.
-
-1. Dans **Actions**, ouvrez **Rollback** puis **Run workflow** sur `main`. Choisissez la cible et laissez la confirmation vide.
-2. Vérifiez le domaine, la version active, la version précédente et la compatibilité des données dans **Execute Plan**. Il faut deux livraisons vérifiables sur la même cible.
-3. En DEV ou en préproduction, lancez à nouveau **Run workflow** avec le même compte, la même cible et le code du plan. En production, confirmez dans **Review deployments** après accord.
-4. Vérifiez la version accessible, la connexion et les données après la bascule. Aucune migration n’est annulée.
-
-[Procédure de retour arrière](https://github.com/SabSab93/epolia/blob/main/DEPLOIEMENTS.md#préparer-le-rollback) · [Exercice local du Back](./livrer-back.md#répéter-un-retour-arrière-ciblé)
+Si un incident survient, consultez les [conditions de restauration dans Rollback](./workflows/rollback.md) avant de confirmer le retour.
 
 ## Évolution depuis juin 2026
 
-Les trois schémas d’origine montrent le parcours envisagé au deuxième jalon.
-
-[Tableau Miro](https://miro.com/app/board/uXjVGnEls5k=/).
+Ces trois schémas du [tableau Miro](https://miro.com/app/board/uXjVGnEls5k=/) retracent les choix du deuxième jalon.
 
 <Tabs>
 <TabItem value="github" label="Développement">
 
-Nous avions envisagé une branche intermédiaire appelée `develop`. Aujourd’hui, la branche du ticket fait directement l’objet d’une demande de fusion vers `main`. La revue et les tests portent sur les changements proposés.
+En juin, nous avions prévu une branche intermédiaire `develop`. Aujourd’hui, chaque branche de travail rejoint directement `main` après revue.
 
 ![Schéma 1 du jalon 2, cycle de développement GitHub et boucles de correction après revue ou contrôle](/img/schemas/cycle-github-jalon-2.jpg)
 

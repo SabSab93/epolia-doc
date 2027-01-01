@@ -4,7 +4,7 @@ title: Spécifications et priorisation
 
 # Priorités de la première version
 
-Pour la première version d’Epolia, l’équipe a privilégié la recherche de prestations à proximité et la consultation des profils sans inscription préalable.
+La première version permet de trouver une prestation à proximité et de consulter les profils sans créer de compte.
 
 [Carte des fonctionnalités](https://www.mindmeister.com/3970806475/application). [Tableau MoSCoW du jalon 1](https://docs.google.com/spreadsheets/d/1yV3UQc0RlJZSzEGGinsqrYUiq738aLM9/edit).
 
@@ -14,7 +14,7 @@ L’équipe a utilisé la méthode MoSCoW pour classer les besoins selon leur im
 
 La publication de demandes par les particuliers a été reportée. Elle suppose qu’un nombre suffisant d’étudiants soit disponible pour y répondre.
 
-Les récits utilisateurs décrivent un besoin du point de vue de la personne concernée. L’équipe les a regroupés par thème pour préparer le développement.
+Pour préparer les sprints, nous avons regroupé les besoins par thème.
 
 [Annexe Backlog et priorisation](https://drive.google.com/file/d/1cqxXfFG_F-uPBraxxuPhTBsyd6lD93WT/view).
 

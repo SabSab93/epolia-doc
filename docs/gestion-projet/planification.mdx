@@ -7,15 +7,21 @@ import TabItem from '@theme/TabItem';
 
 # Planification et dépendances
 
-## Planning et diagramme de Gantt
+## Calendrier du projet
 
-Le premier Gantt fixe les échéances. Le deuxième intègre la charge de chacun et la préparation de la préproduction.
-
-[Gantt du jalon 1](https://docs.google.com/spreadsheets/d/1cCfuxNQo1vTrOuSLycZz01Du_4wWIXWa/edit). [Gantt du jalon 2](https://docs.google.com/spreadsheets/d/1z6zj48Gl9_XhqPxdHa2VfsqsuVtkBw8W/edit).
+Le [premier diagramme de Gantt](https://docs.google.com/spreadsheets/d/1cCfuxNQo1vTrOuSLycZz01Du_4wWIXWa/edit) fixe les échéances. Le [deuxième](https://docs.google.com/spreadsheets/d/1z6zj48Gl9_XhqPxdHa2VfsqsuVtkBw8W/edit) tient compte du temps disponible de chacun et de la préparation de la préproduction.
 
 ## Analyse des dépendances
 
-Le choix du public guide l’identité visuelle, puis les maquettes et l’intégration. Le diagramme PERT montre quelles étapes peuvent retarder la livraison.
+<ol className="delivery-flow" aria-label="Dépendances entre le marketing et le développement">
+  <li><strong>Public visé</strong><span>Identifier les besoins</span></li>
+  <li><strong>Identité visuelle</strong><span>Choisir les codes graphiques</span></li>
+  <li><strong>Maquettes</strong><span>Valider les écrans</span></li>
+  <li><strong>Intégration</strong><span>Réaliser les écrans</span></li>
+  <li><strong>Recette</strong><span>Tester le parcours</span></li>
+</ol>
+
+Un retard sur les maquettes peut repousser l’intégration et réduire le temps de recette. Le diagramme PERT permet de repérer les étapes qui déterminent la date de livraison.
 
 ![PERT original du jalon 2, avec les chemins critiques depuis le cadrage jusqu’à la préproduction](/img/schemas/pert-jalon-2.jpg)
 
@@ -23,31 +29,39 @@ Le choix du public guide l’identité visuelle, puis les maquettes et l’inté
 
 Vous pouvez [agrandir le schéma](/img/schemas/pert-jalon-2.jpg) ou ouvrir [le dossier du deuxième jalon](https://drive.google.com/drive/folders/1bY9CgOpaOvwgkpf4Rt6kyNwi3JvM-jpr).
 
-## Roadmap et préparation des étapes suivantes
+## Feuilles de route
 
-Les quatre scénarios de juin 2026 décrivent les étapes envisagées après le prototype. Les [sprints en cours](./suivi.md) précisent les engagements de l’équipe.
+En juin 2026, nous avons envisagé quatre étapes après le prototype. Le [tableau GitHub](https://github.com/users/SabSab93/projects/7/views/2) indique les engagements actuels. Vous pouvez aussi consulter le guide [Suivre un sprint](./suivi.md).
 
 [Roadmap technique originale](https://docs.google.com/spreadsheets/d/1KCH4w-wQMkqY_4poACs0csX-_pCi68ey/edit).
 
 <Tabs>
 <TabItem value="preproduction" label="Préproduction">
 
-![Roadmap du jalon 2, préproduction et alpha interne](/img/schemas/roadmap-jalon-2-preproduction.png)
+L’équipe prévoyait d’essayer les premiers parcours en interne, de préparer la préproduction et de définir la stratégie marketing.
+
+[![Roadmap du jalon 2, préproduction et alpha interne](/img/schemas/roadmap-jalon-2-preproduction.png)Agrandir la feuille de route](/img/schemas/roadmap-jalon-2-preproduction.png)
 
 </TabItem>
 <TabItem value="grenoble" label="Pilote grenoblois">
 
-![Roadmap du jalon 2, lancement pilote à Grenoble](/img/schemas/roadmap-jalon-2-grenoble.jpg)
+À Grenoble, une bêta fermée devait permettre de corriger les parcours avant l’ouverture au public.
+
+[![Roadmap du jalon 2, lancement pilote à Grenoble](/img/schemas/roadmap-jalon-2-grenoble.jpg)Agrandir la feuille de route](/img/schemas/roadmap-jalon-2-grenoble.jpg)
 
 </TabItem>
 <TabItem value="expansion" label="Expansion">
 
-![Roadmap du jalon 2, industrialisation et expansion nationale](/img/schemas/roadmap-jalon-2-expansion.png)
+L’ouverture à d’autres villes supposait d’adapter la base de données et de surveiller les temps de réponse.
+
+[![Roadmap du jalon 2, industrialisation et expansion nationale](/img/schemas/roadmap-jalon-2-expansion.png)Agrandir la feuille de route](/img/schemas/roadmap-jalon-2-expansion.png)
 
 </TabItem>
 <TabItem value="diversification" label="Diversification">
 
-![Roadmap du jalon 2, montée en charge et diversification](/img/schemas/roadmap-jalon-2-diversification.jpg)
+À plus long terme, l’équipe envisageait des recommandations personnalisées et l’automatisation d’une partie du support.
+
+[![Roadmap du jalon 2, montée en charge et diversification](/img/schemas/roadmap-jalon-2-diversification.jpg)Agrandir la feuille de route](/img/schemas/roadmap-jalon-2-diversification.jpg)
 
 </TabItem>
 </Tabs>

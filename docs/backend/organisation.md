@@ -28,8 +28,9 @@ Les autres modules ne suivent pas tous cette arborescence. Réutilisez les types
 
 ## Ajout d’une route
 
-1. Repérer le module responsable. Déclarer l’URL et ses contrôles d’accès dans son routeur. Lorsqu’un routeur est créé, le monter dans `src/app.ts`.
-2. Garder la validation métier et les types dans le module. Extraire une fonction quand une règle est réutilisée ou mérite d’être lue séparément. Les nouvelles requêtes applicatives passent par les API Prisma et réutilisent les types générés.
-3. Vérifier les [codes d’erreur](../conventions/erreurs.md) et mettre à jour `openapi.ts` du domaine si le contrat HTTP évolue. Ajouter les tests du domaine sous `tests/`. Utiliser `tests/integration/` si la vérification dépend réellement de PostgreSQL.
+1. Déclarez l’URL et les contrôles d’accès dans le routeur du domaine. Si vous créez un routeur, ajoutez-le à `src/app.ts`.
+2. Gardez les validations métier dans le module. Utilisez Prisma et ses types pour les requêtes en base.
+3. Vérifiez les [codes d’erreur](../conventions/erreurs.md). Si la réponse ou les paramètres changent, mettez à jour `openapi.ts`.
+4. Ajoutez les tests dans `tests/`. Réservez `tests/integration/` aux scénarios qui nécessitent PostgreSQL.
 
-Les imports internes utilisent les alias `@/` pour `src/` et `@root/` pour la racine du dépôt, y compris dans les tests. Garder leur configuration cohérente entre TypeScript, Jest et les scripts. [Alias TypeScript du Back](https://github.com/SabSab93/epolia-back/blob/main/tsconfig.json)
+Les [alias TypeScript](https://github.com/SabSab93/epolia-back/blob/main/tsconfig.json) désignent `src/` avec `@/` et la racine du dépôt avec `@root/`. Utilisez les mêmes alias dans les tests et les scripts.

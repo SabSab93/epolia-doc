@@ -15,7 +15,7 @@ Le profil reste privé pendant sa préparation. Le brouillon s’enregistre auto
 5. **Tarifs et disponibilités.** Il fixe ses tarifs. Ses créneaux restent privés et ne peuvent pas se chevaucher.
 6. **Récapitulatif.** Il vérifie la fiche et confirme les informations qui seront visibles dans [l’annuaire](./annuaire.md).
 
-La publication nécessite un compte actif, une présentation complète, un justificatif valide et au moins une prestation autorisée avec un tarif. **L’étudiant choisit quand publier.** La validation du dossier ne suffit pas à rendre le profil visible.
+**L’étudiant choisit quand publier.** Il lui faut un compte actif, une présentation complète, un justificatif valide et au moins une prestation autorisée avec un tarif.
 
 ## Informations publiques
 

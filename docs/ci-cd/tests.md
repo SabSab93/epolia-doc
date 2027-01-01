@@ -48,7 +48,10 @@ Le scénario crée deux bases temporaires et des comptes fictifs. Il teste la do
 
 **Antivirus.** Suivez le [protocole de dépôt](https://github.com/SabSab93/epolia-back/blob/main/STUDENT_VERIFICATION_DEPLOYMENT.md). Vérifiez qu’une ouverture simultanée de deux formulaires ne démarre qu’une machine Azure et que ses ressources sont libérées après dix minutes d’inactivité.
 
-**Supervision.** Comparez les mesures dans Grafana aux heures de collecte. Après accord, vérifiez la réception d’une alerte puis du retour à la normale dans Teams. [Guide de supervision et suivi des quotas](https://github.com/SabSab93/epolia-back/blob/main/monitoring/README.md).
+**Supervision.** Comparez les mesures dans Grafana aux heures de collecte. Après accord, vérifiez la réception d’une alerte puis du retour à la normale dans Teams.
+
+[Exemple d’incident](./incidents.md)<br />
+[Guide de supervision et suivi des quotas](https://github.com/SabSab93/epolia-back/blob/main/monitoring/README.md).
 
 ## Compte rendu d’un essai
 

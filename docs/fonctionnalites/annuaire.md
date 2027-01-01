@@ -8,7 +8,7 @@ title: Annuaire et profil particulier
 
 Sans se connecter, un visiteur peut chercher une prestation par son nom à partir de trois caractères. Il peut passer de la liste à la carte, ouvrir une fiche puis revenir aux résultats.
 
-La carte situe les profils au centre de leur commune. Elle ne donne pas l’adresse de l’étudiant. Certains profils restent dans la liste si la commune ne peut pas être située avec certitude.
+La carte situe chaque profil au centre de sa commune pour préserver l’adresse de l’étudiant. Si la commune est incertaine, le profil reste dans la liste.
 
 La fiche présente l’étudiant, ses prestations et ses tarifs. Quand il retire son profil, même le lien direct ne permet plus de le consulter.
 
